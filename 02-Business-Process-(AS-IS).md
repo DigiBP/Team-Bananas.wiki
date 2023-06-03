@@ -8,10 +8,13 @@ In that case, we choose the employee recruitment process as our business process
 
 Description of the process: A typical use case for an employee recruitment process in a company involves identifying the need for a new employee, creating a job description and job advertisement, posting the advertisement on various job boards, receiving and reviewing resumes and cover letters from applicants, conducting phone and in-person interviews, selecting the most suitable applicant, making an offer of employment, and onboarding the new employee. During the process, the recruitment team may also conduct background checks, reference checks, and skill assessments to ensure the applicant is qualified and suitable for the role. The entire process may be managed through a recruitment software or applicant tracking system, which allows for efficient tracking and communication with applicants throughout the process. The ultimate goal of the process is to attract, evaluate, and hire the best possible applicant for the position while ensuring fairness, efficiency, and compliance with relevant laws and regulations.
 
-The process has 3 roles: Hiring Manager, HR Staff, and applicants.
-- The Hiring Manager is the person who triggers the process with the need for increased staffing by requesting a recruitment process. S/He participates the shortlisting, the interviews and makes the final hiring decisions.
-- The HR Staff receives the request and processes the job vacancy through administrative stages (job posting, applicant screening, scheduling interviews, etc.).
-- The applicants send their application for the job vacancy, execute tests, participate of interviews, and may receive a job offer at the end of the process.
+# Process Participants
+
+The process has 3 participants: the hiring manager, an HR Staff, and applicants.
+
+* **Hiring Manager**: person who triggers the process with the need for increased staffing by requesting a recruitment process. The hiring manager starts the process instance by requesting the recruitment, participates in the second interview rounds, and makes the final hiring decisions.
+* **HR Staff**: person acting as the process owner and receiving requests for recruitments, and processes the job vacancy through administrative stages (job posting, applicant screening, scheduling interviews, etc.).
+* **Applicants**: outside party that sends their application for job vacancies, participates interviews, and may receive a job offer towards the end of the process.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
 
