@@ -2,7 +2,6 @@ Welcome to the Team-Bananas 🍌🍌 wiki! Please use the navigation on the righ
 
 The **Digisailors aiHR Buddy** web application to interact with the process can be accessed via [https://digisailors.ch/](https://digisailors.ch/). The password to access the Hiring Manager and/or HR Staff functions is ```secret```.
 
----
 
 # Table of Contents
 
