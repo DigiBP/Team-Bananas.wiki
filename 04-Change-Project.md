@@ -1,4 +1,4 @@
-## Creative Solutions
+## Creativity of the Solution
 
 We choose a universal business process that is occurring in every company, namely the HR recruitment process. While the choice of the process is not creative, we aim to bring creative solutions to the process:
 
