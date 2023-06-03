@@ -7,6 +7,8 @@ We choose a universal business process that is occurring in every company, namel
 
 # Service Architecture
 
+The service architecture depicts the software system used in the digitalization of the recruitment process.
+
 <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/service-architecture.png" style="width:100%; height:auto;" />
 
 
