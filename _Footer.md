@@ -1,4 +1,4 @@
-# 🍌 Team Bananas
+### 🍌 Team Bananas
 
 * The web app is accessible at https://digisailors.ch/
 * The password for hiring manager and HR staff is ```secret```
