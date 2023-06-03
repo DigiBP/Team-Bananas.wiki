@@ -1,4 +1,4 @@
-## Creativity of the Solution
+# Creativity of the Solution
 
 We choose a universal business process that is occurring in every company, namely the HR recruitment process. While the choice of the process is not creative, we aim to bring creative solutions to the process:
 
@@ -29,3 +29,20 @@ We choose a universal business process that is occurring in every company, namel
 - **Automation:** automate the rejection of candidates: after 14 days in the pipeline without anyone taking action, the candidates are rejected
 - Video interview: we only do a form for HR to leave the interview feedback (but do not automate the integration with video call tools)
 - If another error scenario is required: we can simulate "error" handling for the case the final candidate rejects the employment offer and the process instance is left without candidates 
+
+# Considerations
+
+There were some considerations when we built and digitalized the new process:
+
+- error handling in the process
+    - what error handling pattern to use
+    - interrupting vs. non-interrupting error events
+    - at least 1 error scenario should be covered 
+- service tasks:
+    - are they synchronus or asynchronous
+    - are they message producers or consumers
+    - what data is exchanged
+    - webhook, REST API call, messaging, ...
+- how do we trigger a new process instance (e.g. via a ```POST``` on the Camunda REST API)
+- how do we glue different services together? (MAKE.com as middleware, self-scripted middleware)
+- how does the customer interact with the process, e.g. a chatbot or UI
