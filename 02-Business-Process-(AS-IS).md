@@ -1,5 +1,7 @@
 # Process Profile
 
+To achieve success, a service-oriented company like Digisailors must showcase high standards and innovation in various ways. Among the many factors influencing this, employees play a crucial role. The recruitment of employees is thus a strategic process and a fundamental aspect of the company. Hence, it is vital to thoroughly analyze the recruitment process and ensure it aligns with the organization's strategy, vision, and long-term goals. To this end, we have create the following process profile.
+
 <img src="https://github.com/DigiBP/Team-Bananas/blob/c629f70c34942f9a79b2590a34978be624ba9e47/docs/Process%20Profile%20-%20Employee%20recruitment.png" style="width:100%; max-width:600px; height:auto;"/>
 
 In that case, we choose the employee recruitment process as our business process to digitalize, where each job vacancy will be represented as a process instance and applicants that apply to the job will be treated in paralell as subtasks of the main process.
