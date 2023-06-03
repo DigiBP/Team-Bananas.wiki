@@ -1,3 +1,11 @@
+There are two processes:
+
+1. **Employee Recruitment**: this is the main process. Each new job vacancy will correspond to one main process instance.
+1. **Application**: this is a subprocess that is connected to main process instances via the data model. Each applicant for a position will correspond to one application process instance. The application process instance contains a link to the main process instance (so that we can know which applicant is for which vacancy).
+
+
+# Process 1: Employee Recruitment
+
 The process is initiated by the hiring manager, who requests a recruitment and clarifies the requirements for position (job title, line manager, office).
 
 Then the following process steps are initialized:
