@@ -30,6 +30,9 @@ Overall, several process steps in this HR recruitment process are automated and 
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_to_be_23.5.23.png" style="width:100%; height:auto;" />
 
+
+# Process 2: Application
+
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_applicants_process_23.5.23.png" style="width:100%; height:auto;" />
 
 In the DRD (Decision Requirements Diagram) are the "Longlist" and "Points" decision tables.
