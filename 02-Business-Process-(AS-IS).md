@@ -4,9 +4,6 @@ To achieve success, a service-oriented company like Digisailors must showcase hi
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/c629f70c34942f9a79b2590a34978be624ba9e47/docs/Process%20Profile%20-%20Employee%20recruitment.png" style="width:100%; max-width:600px; height:auto;"/>
 
-In that case, we choose the employee recruitment process as our business process to digitalize, where each job vacancy will be represented as a process instance and applicants that apply to the job will be treated in paralell as subtasks of the main process.
-
-Description of the process: A typical use case for an employee recruitment process in a company involves identifying the need for a new employee, creating a job description and job advertisement, posting the advertisement on various job boards, receiving and reviewing resumes and cover letters from applicants, conducting phone and in-person interviews, selecting the most suitable applicant, making an offer of employment, and onboarding the new employee. During the process, the recruitment team may also conduct background checks, reference checks, and skill assessments to ensure the applicant is qualified and suitable for the role. The entire process may be managed through a recruitment software or applicant tracking system, which allows for efficient tracking and communication with applicants throughout the process. The ultimate goal of the process is to attract, evaluate, and hire the best possible applicant for the position while ensuring fairness, efficiency, and compliance with relevant laws and regulations.
 
 # Process Participants
 
@@ -15,6 +12,22 @@ The process has 3 participants: the hiring manager, an HR Staff, and applicants.
 * **Hiring Manager**: person who triggers the process with the need for increased staffing by requesting a recruitment process. The hiring manager starts the process instance by requesting the recruitment, participates in the second interview rounds, and makes the final hiring decisions.
 * **HR Staff**: person acting as the process owner and receiving requests for recruitments, and processes the job vacancy through administrative stages (job posting, applicant screening, scheduling interviews, etc.).
 * **Applicants**: outside party that sends their application for job vacancies, participates interviews, and may receive a job offer towards the end of the process.
+
+# Process Description and Model
+
+The AS-IS employee recruitment process at Digisailors typically involves the following steps:
+
+1. Identifying the need for a new employee.
+1. Creating a comprehensive job description and writing the job advertisement.
+1. Posting the advertisement on various job boards to attract potential applicants.
+1. Receiving and reviewing resumes and cover letters from interested candidates.
+1. Conducting background checks, reference checks, and skill assessments to verify qualifications.
+1. Conducting both phone and in-person interviews to assess suitability.
+1. Selecting the most suitable applicant based on the evaluation.
+1. Extending an offer of employment to the chosen candidate.
+1. Facilitating the onboarding process for the new employee.
+
+Throughout the entire process, the HR staff members aim to attract, evaluate, and hire the best candidate for the position while ensuring fairness, efficiency, and compliance with relevant laws and regulations.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
 
