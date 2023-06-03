@@ -17,5 +17,9 @@ The process has 3 roles: Hiring Manager, HR Staff, and candidates.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
 
+### ❌ Problems in current process:
 
+- everything is done manually, there are many process steps
+- some tasks like screening of CVs are standard tasks that can be automated
+- there is little support of the hiring manager in the current process (i.e., the hiring manager has to enter everything manually into a Word file for HR to process)
 
