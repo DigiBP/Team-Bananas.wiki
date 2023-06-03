@@ -29,7 +29,7 @@ The AS-IS employee recruitment process at Digisailors typically involves the fol
 
 Throughout the entire process, the HR staff members aim to attract, evaluate, and hire the best candidate for the position while ensuring fairness, efficiency, and compliance with relevant laws and regulations.
 
-<a target="new" href="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png">
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/Employee%20recruitment_asis.png">
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
 </a>
 
