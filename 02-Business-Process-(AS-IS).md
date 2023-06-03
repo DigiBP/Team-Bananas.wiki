@@ -13,7 +13,7 @@ The process has 3 roles: Hiring Manager, HR Staff, and applicants.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
 
-### Problems in Current Process
+# Problems in Current Process
 
 We have reviewed the AS-IS process and found the following issues that we should tackle in the digitalization project:
 
