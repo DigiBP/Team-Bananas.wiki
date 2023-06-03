@@ -17,11 +17,14 @@ The process has 3 roles: Hiring Manager, HR Staff, and candidates.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
 
-### ❌ Problems in current process:
+### Problems in Current Process
 
-- everything is done manually, there are many process steps
-- some tasks like screening of CVs are standard tasks that can be automated
-- there is little support of the hiring manager in the current process (i.e., the hiring manager has to enter everything manually into a Word file for HR to process)
+We have reviewed the AS-IS process and found the following issues that we should tackle in the digitalization project:
+
+1. The whole AS-IS recruitment process is performed manually.
+1. There are many process steps that require human involvement (from the HR staff or the hiring manager).
+1. Some tasks like screening the CVs to extract some basic information (such as years of work experience) are standard tasks that can be automated.
+1. There is little support for the hiring manager from HR and from the process execution, i.e., the hiring manager has to enter everything manually into a Word file for HR to process.
 
 
 # 🔍 To-Be Process
