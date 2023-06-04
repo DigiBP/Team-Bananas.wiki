@@ -35,6 +35,7 @@ Overall, several process steps in this HR recruitment process are automated and 
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_applicants_process.png" style="width:100%; height:auto;" />
 
+The process is triggered by an applicant who send his aaplication form via  a google form. The information are automatically written into an excel sheet where the evaluation and scoring process for the different candidate profiles is automated via a formula. 
 In the DRD (Decision Requirements Diagram) are the "Longlist" and "Points" decision tables.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/drd_decision.png" style="width:50%; height:auto;" />
