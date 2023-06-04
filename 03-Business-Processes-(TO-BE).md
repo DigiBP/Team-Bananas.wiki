@@ -1,7 +1,7 @@
 There are two processes:
 
 1. **Employee Recruitment**: this is the main process. Each new job vacancy will correspond to one main process instance.
-1. **Application**: this is a subprocess that is connected to main process instances via the data model. Each applicant for a position will correspond to one application process instance. The application process instance contains a link to the main process instance (so that we can know which applicant is for which vacancy).
+1. **Application screening and shortlist definition**: this is a subprocess that is connected to main process instances via the data model. Each applicant for a position will correspond to one application process instance. The application process instance contains a link to the main process instance (so that we can know which applicant is for which vacancy).
 
 
 # Process 1: Employee Recruitment
