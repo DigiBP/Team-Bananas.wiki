@@ -10,26 +10,28 @@ The process is initiated by the hiring manager, who requests a recruitment and c
 
 Then the following process steps are initialized:
 
-- **Job Posting**: The recruitment process starts with creating a job posting that outlines the job requirements, responsibilities, and qualifications. This job posting is then shared on the company's career website, job boards, and social media platforms.
+- **Generate job ad**: The job ad is generated via OpenAI in the app. Once the manager confirmed the job ad, the external task is completed and jobAd variable saved to the process instance.
 
-- **Applications**: applicants are required to fill out an online application form (Google Form) to apply for a position. The form captures the applicant's personal information, work history, education, and other relevant details indicated by the form. The system then automatically parses and extracts relevant data from the application.
+- **Identify potential internal candidates**: The HR Staff confirms in the web app if there are suitable internal candidates or not based on the vector similarty search in Weviate. The vector serach compares document embeddings of the job ad with embeddings of the employee's biographies. If there are suitable internal candidates, the HR staff will get in contact with them, if there are no internal candidates the job ad will be published externally in the next step.
 
-- **Resume Review**: After receipt of the application, the system automatically evaluates the applicant's details and resume against the stated job requirements and filters out unqualified applicants. This automated screening process of the application saves time and effort for recruiters compared to evaluating it manually.
+- **Clarify interest of internal candidate**: This a user task: HR staff would reach out to the employee to clarify if they would like to be considered for the new position. If yes the process is proceeded with an interview with this potential internal candidate. If not the position is advertised external as there would be no internal candidate.
 
-- **Automated Assessment**: The next step in the process is an automated assessment where applicants are invited to perform online assessments that tests their skills, knowledge, and cognitive abilities within a series of different tests, simulations, or other assessments.
+- **Advertise position on social media**: In the next step the job ad is posted on social media, to get potential candidates attention. We simulate the posting by pushing to Mastodon social media (a kind of open source Twitter). Realized via automated polling for "post_social_media" task via the node worker app in ./app/automation/entrypoint.js
 
-- **Video Interview**: If a qualified applicant is identified during the automated assessments, the system will schedule video interviews. During these video interviews, the system uses AI-powered tools to analyze the applicant's responses and facial expressions to assess their fit for the job.
+- **Wait for Applications (and close)**: This process task waits to receive the message "bananas_enough_applications". The message is issued when the HR staf clicks the button "Enough applications received" in the web app UI for a recruitment, i.e., the HR staff manually controls the timing to close the position for applications. This activity is connected with our second process, where the different candidate dossiers are screened and a short list will be defined. The process is as long open as the predefined limit of candidates on the shortlist is not achieved or if the HR staff ends the process manually. 
 
-- **Technical Interview**: To evaluate the skills of the qualified applicant further, the system will schedule a technical interview as as a second step. These predefined technical interviews assesses the applicant's skills and experience in a particular domain.
+- **Confirm shortlist candidates**: Process waits to receive the message "bananas_personal_interviews_done". The message is issued when the HR staf clicks the button "Interview process completed" in the web app UI for a recruitment. The HR staff will fill in the results from the interviews in our second process in a database so that the Hiring Manager can decide in the net step the final order of the shortlist candidates.
 
-- **Background Check**: Once the technical interview is completed, the system conducts a background check on the applicant to verify their employment history, education, and criminal record or other needed information for a specific job.
+- **Finalize shortlist preference order**: The next step of the process is partly automated within the workflow, where the Hiring Manager has the possibility to change manually the final order of the shortlist candidates. As a basis he will get automatically a proposed order based on our DRD. 
 
-- **Offer Letter**: Finally, if the background check has been successful, the system generates an offer letter for the selected applicant. The systems automatically sends the offer letter to the applicant by offering an online form to accept or reject the offer directly online. 
+- **Send job offer** and **Wait for acceptance**: The system generates an offer letter for the candidate on the first position of the shortlist. This letter is automatically sent to the applicant by offering an online form to accept or reject the offer directly online. If the offer is refused there is an escalation and the task "select next candidate from shortlist" is triggered. This task will be executed as many times as the offer got refused. If all candidates from the shortlist refuse there is another escalation where the process ends with "recruitment cancelled".
 
-Overall, several process steps in this HR recruitment process are automated and complemented with innovative technology with the aim to save time and effort for recruiters. Furthermore, the to-be process ensures that the hiring process is fair, consistent, and objective. By automating the evaluation of an application, unconscious biases can be eliminated. Providing these services in a digital way also provides a positive experience and fast application journey for applicant. All these factors can help to improve the company's reputation and attract top talents in the future while saving costs internally and making the process more efficient. 
+- **Order employment contract**: If the candidate accept the job offer the HR staff will order the employment contact as a last step to complete the recruitment process successfully. 
+
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_to_be.png" style="width:100%; height:auto;" />
 
+Overall, several process steps in this HR recruitment process are automated and complemented with innovative technology with the aim to save time and effort for recruiters. Furthermore, the to-be process ensures that the hiring process is fair, consistent, and objective. By automating the evaluation of an application, unconscious biases can be eliminated. Providing these services in a digital way also provides a positive experience and fast application journey for applicant. All these factors can help to improve the company's reputation and attract top talents in the future while saving costs internally and making the process more efficient. 
 
 # Process 2: Application screening and shortlist definition
 
