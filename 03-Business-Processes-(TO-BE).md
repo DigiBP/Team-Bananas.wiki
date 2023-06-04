@@ -31,7 +31,9 @@ Overall, several process steps in this HR recruitment process are automated and 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_to_be.png" style="width:100%; height:auto;" />
 
 
-# Process 2: Application
+# Process 2: Application screening and shortlist definition
+
+Review received applications to assess completeness, eligibility, and alignment with job requirements, using predetermined criteria. Identify candidates who meet the initial screening criteria. Create a shortlist of the most qualified candidates based on the application screening. Collaborate with stakeholders to evaluate candidates and select a limited number for further consideration in the hiring process.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_applicants_process.png" style="width:100%; height:auto;" />
 
