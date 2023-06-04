@@ -38,11 +38,11 @@ Review received applications to assess completeness, eligibility, and alignment 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_applicants_process.png" style="width:100%; height:auto;" />
 
 The process is triggered by an applicant who send his aaplication form via  a google form. The information are automatically written into an excel sheet where the evaluation and scoring process for the different candidate profiles is automated via a formula. 
-In the DRD (Decision Requirements Diagram) are the "Longlist" and "Points" decision tables.
+In the DRD (Decision Requirements Diagram) are the "Longlist criteria" and "Points" decision tables. Below you can see the different attributes we used as key elements for the evaluation and see the different Categories A to C that a candidate can achieve to get on the longlist.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/drd_decision.png" style="width:50%; height:auto;" />
 
-Our 15 Business Rules are defined below (Gezim):
+Our 15 Business Rules are defined below:
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/dmn_points_list.png" style="width:100%; height:auto;" />
 
@@ -62,4 +62,13 @@ Our 3 longlist categories:
 - C, this is the lowest category, which means 1 star. These applicants are directly rejected.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/longlist_category.png" style="width:50%; height:auto;" />
+
+If a candidate is on the longlist in the next step there is the activity "hold screening interview" which  is performed by HR staff in the web app by clicking on "Hold Interview" next to A category candidates and filling in notes from the interview. According to these data the candidate dossier is rejected or not. 
+
+In the next task there is automated polling for "invite_for_interview" task via the node worker app in ./app/automation/entrypoint.js. The automated task sends out a (simulated) email to the applicant with the link to the booking page where the candidate can choose his/her slot. 
+
+In the next activity we wait for the time slot booked by the candidate to proceed the process. There is also the possibility that a candidate withdraws and the process instance of this candidate ends at this point. If the candidate booking is confirmed an automated polling for "inform_manager_slot" task via the node worker app in ./app/automation/entrypoint.js is defined. The automated task sends out a (simulated) email to the manager with the link to the page, where the manager can enter his feedback and decision on the candidate after the personal interview.
+
+The process ends with the decision for each remaining application process instance, if the candidate is shortlisted or get an automated rejection letter. After the process is finished we return to the main employee recruitment process where the shortlisted candidates are confirmed and the final candidate is selected.
+
 
