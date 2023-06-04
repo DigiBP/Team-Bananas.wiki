@@ -63,6 +63,7 @@ Our 3 longlist categories:
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/longlist_category.png" style="width:50%; height:auto;" />
 
+
 If a candidate is on the longlist in the next step there is the activity "hold screening interview" which  is performed by HR staff in the web app by clicking on "Hold Interview" next to A category candidates and filling in notes from the interview. According to these data the candidate dossier is rejected or not. 
 
 In the next task there is automated polling for "invite_for_interview" task via the node worker app in ./app/automation/entrypoint.js. The automated task sends out a (simulated) email to the applicant with the link to the booking page where the candidate can choose his/her slot. 
