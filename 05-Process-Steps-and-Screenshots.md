@@ -1,12 +1,23 @@
-
-
+The process model is deployed on the Camunda Platform
+The Digisailor HR Buddy is a self-service web platform for the Hiring Manager, HR Staff, and Applicants:
+The app is accessed via https://digisailors.ch/
+Hiring Manager and HR Staff need to login (Password: secret)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c4896f7-0494-4b04-a65f-3de4070b6252)
+A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
+The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
+A business key is created for each position using the current year, month, and the slug of the position title
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7eb7aa7e-b318-40f4-b8bf-31b3ee63fa4e)
+Once the process instance is created the process starts, i.e., the token is moved to the first task generate_job_ad
+The first task generate_job_ad is waiting for message via topic brokerage
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7ea63900-c937-4d21-9ef7-329ee41bed47)
+The Hiring Manager continues in the HR Buddy App by entering key skills for the position, which are fed into the OpenAI API to auto-generate a job ad text via GPT-4
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d02872-c4b9-4b41-99ec-f7e10c61cdb1)
+The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task job_ad for a given process instance from the Camunda REST API, lock the external task, and mark it as completed.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/4d10e83c-6424-4243-8b61-a5c1652db1ab)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/c6af4f86-7276-4b79-816b-316e5e329c92)
+As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/f29c217d-1494-4e37-a202-088878c52984)
+If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3b11c83e-e162-41a3-b4b8-1be38354630c)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6818699e-f70e-4a27-b3b6-f5a31f81bf95)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/1d04c35b-f0e3-4af7-ab0c-e5fc2ae37f7b)
