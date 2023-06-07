@@ -16,7 +16,7 @@
     - If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
     - Each application is a separate process. And each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application. The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat)
     - The process waits to receive the message of whether a candidate should be considered for the shortlist.
-- The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
+    - The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
  
 
 ### Profiles of the internal candidates and questions for the pre-check
