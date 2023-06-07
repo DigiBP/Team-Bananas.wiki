@@ -1,3 +1,23 @@
+_This page contains some notes from the coachings._
+
+
+# Considerations for the Process Digitalization
+
+There were some considerations when we built and digitalized the new process:
+
+- error handling in the process
+    - what error handling pattern to use
+    - interrupting vs. non-interrupting error events
+    - at least 1 error scenario should be covered 
+- service tasks:
+    - are they synchronous or asynchronous
+    - are they message producers or consumers
+    - what data is exchanged
+    - webhook, REST API call, messaging, ...
+- how do we trigger a new process instance (e.g. via a ```POST``` on the Camunda REST API)
+- how do we glue different services together? (MAKE.com as middleware, self-scripted middleware)
+- how does the customer interact with the process, e.g. a UI
+
 # ❓ Feedback from 1st Coaching
 
 * the process should be extended a bit
