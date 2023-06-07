@@ -71,5 +71,11 @@ These questions can help the company gather essential information about each app
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/98edfb6d-7092-4291-b409-e4fdeccae456)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3ebc95e8-8d83-467a-8807-752c1a7a7059)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/cd719f66-aac1-4bc6-99b8-1287be43ec7c)
+### API Interfaces
 
+#### Camunda REST Engine
+
+The Camunda REST Engine API is used to create a new process instance and handle external tasks (fetch external task for process instance, lock and mark as completed).
+
+The implementation is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
 
