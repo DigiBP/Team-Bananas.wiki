@@ -29,7 +29,9 @@ Then the following process steps are initialized:
 - **Order employment contract**: If the candidate accepts the job offer the HR staff will order the employment contract as a last step to complete the recruitment process successfully. 
 
 
-<img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_to_be.png" style="width:100%; height:auto;" />
+<a href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/employee_recruitment_to_be.png" target="_blank">
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/employee_recruitment_to_be.png" style="width:100%; height:auto;" />
+</a>
 
 Overall, several process steps in this HR recruitment process are automated and complemented with innovative technology with the aim to save time and effort for recruiters. Furthermore, the to-be process ensures that the hiring process is fair, consistent, and objective. By automating the evaluation of an application, unconscious biases can be eliminated. Providing these services in a digital way also provides a positive experience and a fast application journey for the applicants. All these factors can help to improve the company's reputation and attract top talents in the future while saving costs internally and making the process more efficient. 
 
@@ -37,7 +39,9 @@ Overall, several process steps in this HR recruitment process are automated and 
 
 Review received applications to assess completeness, eligibility, and alignment with job requirements, using predetermined criteria. Identify candidates who meet the initial screening criteria. Create a shortlist of the most qualified candidates based on the application screening. Collaborate with stakeholders to evaluate candidates and select a limited number for further consideration in the hiring process.
 
-<img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_applicants_process.png" style="width:100%; height:auto;" />
+<a href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/employee_recruitment_applicants_process.png" target="_blank">
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/employee_recruitment_applicants_process.png" style="width:100%; height:auto;" />
+</a>
 
 - **Application screening**: The process is triggered by an applicant who sends his application form via Google Forms. The information is automatically integrated into a Google Sheet where the evaluation and scoring process for the different candidate profiles is automated via a formula. 
 In the DRD (Decision Requirements Diagram) are the "Longlist criteria" and "Points" decision tables. Below you can see the different attributes we used as key elements for the evaluation and see the different Categories A to C that a candidate can achieve to get on the longlist.
