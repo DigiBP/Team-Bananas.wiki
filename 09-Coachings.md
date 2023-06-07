@@ -45,3 +45,5 @@ next step is to define the to-be process
 * the two processes are good now
 * relating to presentation: we should demo the app :)
 * we should use the screenshots in presentation only as fallback in case something goes wrong.
+* in the presentation we should do the formula Google Sheet and MAKE scenario on another computer to not show that we did not automate this step
+* automating that Google Sheet formula step is not really necessary
