@@ -52,6 +52,10 @@ And each applicant can see and apply for vacancies inside the Digisailor HR Budd
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/b3a7cbb1-fc14-43f7-a51c-72cffdcf6158)
 The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7a17f15c-eab3-41ca-aa12-c81e0026b380)
+![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8b346035-d15f-428e-b7ea-8a9b1e2b0b76)
+The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
+![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/e1f7e227-de5f-4005-8c06-58eeba64a867)
+![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c6ea778-9dbf-4c89-8008-c983b8c59be7)
 Here are a few pre-screening questions that we can use for the pre-check:
 
 Can you confirm your eligibility to work in [country/region]?
@@ -60,10 +64,6 @@ Are you available to work the required hours/schedule for this position?
 Are you willing to undergo a background check and/or drug test if required?
 Do you have any upcoming commitments or planned absences that may impact your ability to start working within the next [timeframe]?
 These questions can help the company gather essential information about each applicant's qualifications and compatibility with the job requirements. It can also help to narrow down the candidate pool before conducting in-depth interviews.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8b346035-d15f-428e-b7ea-8a9b1e2b0b76)
-The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/e1f7e227-de5f-4005-8c06-58eeba64a867)
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c6ea778-9dbf-4c89-8008-c983b8c59be7)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6f31eb3b-8d47-457a-9a78-27bf3cb8e37a)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/15f382ad-6738-43aa-a194-9289864b27de)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8bef2480-583c-4e33-8931-cc1d2c2a4bfd)
