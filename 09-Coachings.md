@@ -47,3 +47,4 @@ next step is to define the to-be process
 * we should use the screenshots in presentation only as fallback in case something goes wrong.
 * in the presentation we should do the formula Google Sheet and MAKE scenario on another computer to not show that we did not automate this step
 * automating that Google Sheet formula step is not really necessary
+* we asked if we have the right type of tasks in our process and Charuta explained again the differences and confirmed that the service tasks are fine in our process.
