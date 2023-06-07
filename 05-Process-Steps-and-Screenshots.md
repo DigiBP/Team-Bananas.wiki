@@ -15,12 +15,13 @@ The Hiring Manager continues in the HR Buddy App by entering key skills for the 
 The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task job_ad for a given process instance from the Camunda REST API, lock the external task, and mark it as completed.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/4d10e83c-6424-4243-8b61-a5c1652db1ab)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/c6af4f86-7276-4b79-816b-316e5e329c92)
-As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/f29c217d-1494-4e37-a202-088878c52984)
-If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media.
+As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3b11c83e-e162-41a3-b4b8-1be38354630c)
+If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6818699e-f70e-4a27-b3b6-f5a31f81bf95)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/1d04c35b-f0e3-4af7-ab0c-e5fc2ae37f7b)
+If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8d879d45-2be8-4e68-89c6-0c3e0d69dddc)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d387d1-02cd-4600-9f00-e3c384864ee6)
