@@ -60,13 +60,13 @@ The following criteria were defined with the possible inputs in the brackets:
 Our 3 longlist categories:
 
 * A, this is the highest category, which means 3 stars. These applicants are invited to the first screening interview.
-* B, this is the medium category, which means 2 stars. These applicants are placed on the waiting list and can be upgraded to "A" manually for interview (e.g., in case there are not enough A applicants).
+* B, this is the medium category, which means 2 stars. These applicants are placed on the waiting list and can be upgraded to "A" manually for an interview (e.g., in case there are not enough A applicants).
 * C, this is the lowest category, which means 1 star. These applicants are directly rejected.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/longlist_category.png" style="width:50%; height:auto;" />
 
 
-- **hold screening interview**: If a candidate is on the longlist in the next step the HR staff can click in the web app on "Hold Interview" next to A category candidates and fill in notes from the interview. According to these data, the candidate dossier is rejected or not. 
+- **Hold screening interview**: If a candidate is on the longlist in the next step the HR staff can click in the web app on "Hold Interview" next to A category candidates and fill in notes from the interview. According to these data, the candidate dossier is rejected or not. 
 
 - **Invite for personal interview**: In the next task there is automated polling for "invite_for_interview" task via the node worker app in ./app/automation/entrypoint.js. The automated task sends out a (simulated) email to the applicant with the link to the booking page where the candidate can choose his/her slot. 
 
