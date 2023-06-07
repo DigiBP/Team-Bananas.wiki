@@ -39,7 +39,7 @@ Review received applications to assess completeness, eligibility, and alignment 
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_applicants_process.png" style="width:100%; height:auto;" />
 
-- **Application screening**: The process is triggered by an applicant who sends his application form via Google Forms. The information is automatically written into a Google Sheet where the evaluation and scoring process for the different candidate profiles is automated via a formula. 
+- **Application screening**: The process is triggered by an applicant who sends his application form via Google Forms. The information is automatically integrated into a Google Sheet where the evaluation and scoring process for the different candidate profiles is automated via a formula. 
 In the DRD (Decision Requirements Diagram) are the "Longlist criteria" and "Points" decision tables. Below you can see the different attributes we used as key elements for the evaluation and see the different Categories A to C that a candidate can achieve to get on the longlist.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/drd_decision.png" style="width:50%; height:auto;" />
