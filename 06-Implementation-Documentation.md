@@ -20,9 +20,9 @@
     - 🔴 **TODO** to be continued... save business data to Google Sheet, publish job ad text to the topic exchange 🔴
 
 
-### Profiles of the internal candidates and questions for the precheck
+### Profiles of the internal candidates and questions for the pre-check
 
-Here are a few pre-screening questions that we can use for the precheck (Gezim):
+Here are a few pre-screening questions that we can use for the pre-check:
 1. Can you confirm your eligibility to work in [country/region]?
 2. Are you comfortable with the salary range provided in the job description?
 3. Are you available to work the required hours/schedule for this position?
