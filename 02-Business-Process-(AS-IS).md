@@ -1,6 +1,6 @@
 # Process Profile
 
-To achieve success, a service-oriented company like Digisailors must showcase high standards and innovation in various ways. Among the many factors influencing this, employees play a crucial role. The recruitment of employees is thus a strategic process and a fundamental aspect of the company. Hence, it is vital to thoroughly analyze the recruitment process and ensure it aligns with the organization's strategy, vision, and long-term goals. To this end, we have create the following process profile.
+To achieve success, a service-oriented company like Digisailors must showcase high standards and innovation in various ways. Among the many factors influencing this, employees play a crucial role. The recruitment of employees is thus a strategic process and a fundamental aspect of the company. Hence, it is vital to thoroughly analyze the recruitment process and ensure it aligns with the organization's strategy, vision, and long-term goals. To this end, we have created the following process profile.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/c629f70c34942f9a79b2590a34978be624ba9e47/docs/Process%20Profile%20-%20Employee%20recruitment.png" style="width:100%; max-width:600px; height:auto;"/>
 
