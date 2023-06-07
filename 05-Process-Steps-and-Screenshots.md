@@ -28,9 +28,3 @@
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/cd719f66-aac1-4bc6-99b8-1287be43ec7c)
 
 
-
-
-
-The Hiring Manager starts the process
-![](process_screenshots/01_manager_start_process.png)
-
