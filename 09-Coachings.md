@@ -23,4 +23,4 @@ next step is to define the to-be process
 # ❓ Feedback from 3rd Coaching
 
 * the two processes are good now
-* relating to presentation
+* relating to presentation: we should demo the app :)
