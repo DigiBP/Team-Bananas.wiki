@@ -21,7 +21,7 @@ There were some considerations when we built and digitalized the new process:
 # ❓ Feedback from 1st Coaching
 
 * the process should be extended a bit
-the process is pretty standard now (it is the most commonly choosed by students)
+the process is pretty standard now (it is the most commonly choosen by students)
 * we should make it a bit more unique and innovative when we design the to-be process
 * we should add 1-2 more service tasks
 next step is to define the to-be process
@@ -38,9 +38,10 @@ next step is to define the to-be process
 * the to-be-process is now good and sufficient
 * try to use MAKE instead of own Java-Codes
 * try to split the work balanced in the team
-* next steps and goal are to define by next week: register and open the "trello" board with the open assigned task, sceleton of the user interface (openAI API) and connect with camunda API, prepare 20 different profiles of people (IT Manager, DevOps Engineer,...), create a Mastodon account with the Mastodon API, open and register for the Google API (in the Google Cloud Console) and create there an empty google-excel-sheet with 3 tabs (questions, candidates, job add), implement the Longlist-Category in the to-be-process in Camunda, Define questions for the Precheck and try to have the Google Form ready that can trigger a new process instance. 
+* next steps and goal are to define by next week: register and open the "trello" board with the open assigned task, skeleton of the user interface (openAI API) and connect with Camunda API, prepare 20 different profiles of people (IT Manager, DevOps Engineer,...), create a Mastodon account with the Mastodon API, open and register for the Google API (in the Google Cloud Console) and create there an empty google-excel-sheet with 3 tabs (questions, candidates, job add), implement the Longlist-Category in the to-be-process in Camunda, Define questions for the pre-check and try to have the Google Form ready that can trigger a new process instance. 
 
 # ❓ Feedback from 3rd Coaching
 
 * the two processes are good now
 * relating to presentation: we should demo the app :)
+* we should use the screenshots in presentation only as fallback in case something goes wrong.
