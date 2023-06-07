@@ -1,7 +1,7 @@
 ### Process Model
 
-1. The process model is deployed on Camunda Platform 
-1. The Digisailor HR Buddy is a self-service web platform for the Hiring Manager, HR Staff and Applicants:
+1. The process model is deployed on the Camunda Platform 
+1. The Digisailor HR Buddy is a self-service web platform for the Hiring Manager, HR Staff, and Applicants:
     - The app is accessed via [https://digisailors.ch/](https://digisailors.ch/)
     - Hiring Manager and HR Staff need to login (Password: ```secret```) 
     - A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
@@ -14,8 +14,10 @@
     - As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
     - If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media. 
     - If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
-    - Each application is a separate process. Each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application that will trigger the process and the information is automatically integrated into a Google Sheet where the evaluation and scoring process for each candidate profile is automated via a formula.
-    - The process waits to receive the message of whether a candidate should be considered for the shortlist.    
+    - Each application is a separate process. And each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application. The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat)
+    - The process waits to receive the message of whether a candidate should be considered for the shortlist.
+- The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
+ 
 
 ### Profiles of the internal candidates and questions for the pre-check
 
@@ -54,7 +56,7 @@ The implementaion of the OpenAI API is in [./app/frontend/server-middleware/ai/a
 
 #### Mastodon API
 
-We simulate posting the job ad to Mastodon social media network (free, open source alternative to Twitter). This task is fully automated through a poller that connects to Camunda and waits for new tasks in the topic ```publish_social_media```. As soon as a new message (respectively: external task) is published on this topic, the automation grabs and locks the tasks, posts the tweet text against the Mastodon REST API and completes the external tasks (so that the token moves to the next stage of accepting candidate applications).
+We simulate posting the job ad to Mastodon social media network (free, open-source alternative to Twitter). This task is fully automated through a poller that connects to Camunda and waits for new tasks in the topic ```publish_social_media```. As soon as a new message (respectively: external task) is published on this topic, the automation grabs and locks the tasks, posts the tweet text against the Mastodon REST API and completes the external tasks (so that the token moves to the next stage of accepting candidate applications).
 
 The implementation is in [./app/automation/entrypoint.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/automation/entrypoint.js)
 
