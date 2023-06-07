@@ -7,11 +7,11 @@ To achieve success, a service-oriented company like Digisailors must showcase hi
 
 # Process Participants
 
-The process has 3 participants: the hiring manager, an HR Staff, and applicants.
+The process has 3 participants: the hiring manager, HR staff, and applicants.
 
-* **Hiring Manager**: person who triggers the process with the need for increased staffing by requesting a recruitment process. The hiring manager starts the process instance by requesting the recruitment, participates in the second interview rounds, and makes the final hiring decisions.
-* **HR Staff**: person acting as the process owner and receiving requests for recruitments, and processes the job vacancy through administrative stages (job posting, applicant screening, scheduling interviews, etc.).
-* **Applicants**: outside party that sends their application for job vacancies, participates interviews, and may receive a job offer towards the end of the process.
+* **Hiring Manager**: person who triggers the process with the need for increased staffing by requesting a recruitment process. The hiring manager starts the process instance by requesting the recruitment, edits and confirms the job ad description, participates in the second interview rounds, and makes the final hiring decisions.
+* **HR Staff**: person acting as the process owner receiving requests for recruitments and processes the job vacancy through administrative stages (job posting, applicant screening, scheduling interviews, etc.).
+* **Applicants**: outside party that seeks for a new position, sends their application for job vacancies, participates in interviews and may receive a job offer towards the end of the process to start the new position.
 
 # Process Description and Model
 
@@ -27,7 +27,7 @@ The AS-IS employee recruitment process at Digisailors typically involves the fol
 1. Extending an offer of employment to the chosen candidate.
 1. Facilitating the onboarding process for the new employee.
 
-Throughout the entire process, the HR staff members aim to attract, evaluate, and hire the best candidate for the position while ensuring fairness, efficiency, and compliance with relevant laws and regulations.
+Throughout the entire process, HR employees aim to attract, evaluate, and hire the best candidate for the position while ensuring fairness, efficiency, and compliance with relevant laws and regulations.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/Employee%20recruitment_asis.png">
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
@@ -35,9 +35,9 @@ Throughout the entire process, the HR staff members aim to attract, evaluate, an
 
 # Problems in Current Process
 
-We have reviewed the AS-IS process and found the following issues that we should tackle in the digitalization project:
+The AS-IS process has been reviewed and the following issues found should be tackled in the digitalization project:
 
 1. The whole AS-IS recruitment process is performed manually.
-1. There are many process steps that require human involvement (from the HR staff or the hiring manager).
-1. Some tasks like screening the CVs to extract some basic information (such as years of work experience) are standard tasks that can be automated.
+1. There are many process steps that require human involvement (from HR employees or hiring managers).
+1. Some tasks like screening CVs to extract basic information (such as years of work experience or degree of education) are standard tasks that can be automated.
 1. There is little support for the hiring manager from HR and from the process execution, i.e., the hiring manager has to enter everything manually into a Word file for HR to process.
