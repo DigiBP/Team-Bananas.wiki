@@ -23,8 +23,11 @@ If potential internal candidates are available: the user task will be started by
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/1d04c35b-f0e3-4af7-ab0c-e5fc2ae37f7b)
 If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8d879d45-2be8-4e68-89c6-0c3e0d69dddc)
+Each application is a separate process.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
+And each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d387d1-02cd-4600-9f00-e3c384864ee6)
+The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/eca2c070-30aa-42f1-92cd-cfae131e99a4)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/b3a7cbb1-fc14-43f7-a51c-72cffdcf6158)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7a17f15c-eab3-41ca-aa12-c81e0026b380)
