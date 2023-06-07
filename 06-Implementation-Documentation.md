@@ -14,11 +14,8 @@
     - As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
     - If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media. 
     - If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
-    - Each application is a separate process. Applicants can apply via the Digisailor HR Buddy App 
-    - The process waits to receive the message of whether a candidate should be considered for the shortlist.
-    
-    - 🔴 **TODO** to be continued... save business data to Google Sheet, publish job ad text to the topic exchange 🔴
-
+    - Each application is a separate process. Each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application that will trigger the process and the information is automatically integrated into a Google Sheet where the evaluation and scoring process for each candidate profile is automated via a formula.
+    - The process waits to receive the message of whether a candidate should be considered for the shortlist.    
 
 ### Profiles of the internal candidates and questions for the pre-check
 
