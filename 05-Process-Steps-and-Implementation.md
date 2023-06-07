@@ -66,10 +66,14 @@ Do you have any upcoming commitments or planned absences that may impact your ab
 These questions can help the company gather essential information about each applicant's qualifications and compatibility with the job requirements. It can also help to narrow down the candidate pool before conducting in-depth interviews.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6f31eb3b-8d47-457a-9a78-27bf3cb8e37a)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/15f382ad-6738-43aa-a194-9289864b27de)
+If a candidate passed the first screening he/she gets a notification per mail that he/she can have a second interview. Within the mail there is a link where the candidate can book a time slot. 
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8bef2480-583c-4e33-8931-cc1d2c2a4bfd)
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/0a1c7376-bebb-4f40-98a0-486207441a11)
+The booking overview is linked with the calender of the Hiring Manager so that the candidates see only time slots which fit for the Hiring Manager and only see available slots. 
+![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/0a1c7376-bebb-4f40-98a0-486207441a11) 
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/98edfb6d-7092-4291-b409-e4fdeccae456)
+If a candidate booked a time slot the Hiring Manager gets an automatical notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3ebc95e8-8d83-467a-8807-752c1a7a7059)
+The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally he also decides if the candidate will be rejected or shortlisted.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/cd719f66-aac1-4bc6-99b8-1287be43ec7c)
 ### API Interfaces
 
