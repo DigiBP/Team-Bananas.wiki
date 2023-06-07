@@ -22,16 +22,16 @@ Then the following process steps are initialized:
 
 - **Confirm shortlist candidates**: Process waits to receive the message "bananas_personal_interviews_done". The message is issued when the HR staf clicks the button "Interview process completed" in the web app UI for a recruitment. The HR staff will fill in the results from the interviews in our second process in a database so that the Hiring Manager can decide in the net step the final order of the shortlist candidates.
 
-- **Finalize shortlist preference order**: The next step of the process is partly automated within the workflow, where the Hiring Manager has the possibility to change manually the final order of the shortlist candidates. As a basis he will get automatically a proposed order based on our DRD. 
+- **Finalize shortlist preference order**: The next step of the process is partly automated within the workflow, where the Hiring Manager has the possibility to change the final order of the shortlist candidates manually. As a basis, he will get automatically a proposed order based on our DRD. 
 
-- **Send job offer** and **Wait for acceptance**: The system generates an offer letter for the candidate on the first position of the shortlist. This letter is automatically sent to the applicant by offering an online form to accept or reject the offer directly online. If the offer is refused there is an escalation and the task "select next candidate from shortlist" is triggered. This task will be executed as many times as the offer got refused. If all candidates from the shortlist refuse there is another escalation where the process ends with "recruitment cancelled".
+- **Send job offer** and **Wait for acceptance**: The system generates an offer letter for the candidate on the first position of the shortlist. This letter is automatically sent to the applicant by offering an online form to accept or reject the offer directly online. If the offer is refused there is an escalation and the task "select next candidate from shortlist" is triggered. This task will be executed as many times as the offer got refused. If all candidates from the shortlist refuse there is another escalation where the process ends with "recruitment canceled".
 
-- **Order employment contract**: If the candidate accept the job offer the HR staff will order the employment contact as a last step to complete the recruitment process successfully. 
+- **Order employment contract**: If the candidate accepts the job offer the HR staff will order the employment contract as a last step to complete the recruitment process successfully. 
 
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_to_be.png" style="width:100%; height:auto;" />
 
-Overall, several process steps in this HR recruitment process are automated and complemented with innovative technology with the aim to save time and effort for recruiters. Furthermore, the to-be process ensures that the hiring process is fair, consistent, and objective. By automating the evaluation of an application, unconscious biases can be eliminated. Providing these services in a digital way also provides a positive experience and fast application journey for applicant. All these factors can help to improve the company's reputation and attract top talents in the future while saving costs internally and making the process more efficient. 
+Overall, several process steps in this HR recruitment process are automated and complemented with innovative technology with the aim to save time and effort for recruiters. Furthermore, the to-be process ensures that the hiring process is fair, consistent, and objective. By automating the evaluation of an application, unconscious biases can be eliminated. Providing these services in a digital way also provides a positive experience and a fast application journey for the applicants. All these factors can help to improve the company's reputation and attract top talents in the future while saving costs internally and making the process more efficient. 
 
 # Process 2: Application screening and shortlist definition
 
@@ -39,7 +39,7 @@ Review received applications to assess completeness, eligibility, and alignment 
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/employee_recruitment_applicants_process.png" style="width:100%; height:auto;" />
 
-- **Application screening**:The process is triggered by an applicant who send his aaplication form via  a google form. The information are automatically written into an excel sheet where the evaluation and scoring process for the different candidate profiles is automated via a formula. 
+- **Application screening**: The process is triggered by an applicant who sends his application form via Google Forms. The information is automatically written into a Google Sheet where the evaluation and scoring process for the different candidate profiles is automated via a formula. 
 In the DRD (Decision Requirements Diagram) are the "Longlist criteria" and "Points" decision tables. Below you can see the different attributes we used as key elements for the evaluation and see the different Categories A to C that a candidate can achieve to get on the longlist.
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/drd_decision.png" style="width:50%; height:auto;" />
@@ -48,11 +48,11 @@ Our 15 Business Rules are defined below:
 
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/dmn_points_list.png" style="width:100%; height:auto;" />
 
-The following criterias were defined with the possible inputs in the brackets:
+The following criteria were defined with the possible inputs in the brackets:
 * Years of relevant experience ("<=5", [6..10], "11<")
 * Degree level ("Elementary school", "Higher Technical School", "Bachelor", "Master", "Doctorate")
 * Years of working experience ("<=5", [6..20], ">21")
-* Can you speak english and german? ("yes", "no")
+* Can you speak English and German? ("yes", "no")
 * Age ("<=25", [26..45], [46..65])
 * Is the application complete? ("yes", "no")
 * Gender ("Man", "Woman", "Other")
@@ -66,14 +66,14 @@ Our 3 longlist categories:
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/longlist_category.png" style="width:50%; height:auto;" />
 
 
-- **hold screening interview**: If a candidate is on the longlist in the next step the HR staff can click in the web app on "Hold Interview" next to A category candidates and filling in notes from the interview. According to these data the candidate dossier is rejected or not. 
+- **hold screening interview**: If a candidate is on the longlist in the next step the HR staff can click in the web app on "Hold Interview" next to A category candidates and fill in notes from the interview. According to these data, the candidate dossier is rejected or not. 
 
 - **Invite for personal interview**: In the next task there is automated polling for "invite_for_interview" task via the node worker app in ./app/automation/entrypoint.js. The automated task sends out a (simulated) email to the applicant with the link to the booking page where the candidate can choose his/her slot. 
 
-- **Wait for booking**: In the next activity we wait for the time slot booked by the candidate to proceed the process. There is also the possibility that a candidate withdraws and the process instance of this candidate ends at this point. 
+- **Wait for booking**: In the next activity, we wait for the time slot booked by the candidate to proceed with the process. There is also the possibility that a candidate withdraws and the process instance of this candidate ends at this point. 
 
 - **Inform manager of interview slot**: If the candidate booking is confirmed an automated polling for "inform_manager_slot" task via the node worker app in ./app/automation/entrypoint.js is defined. The automated task sends out a (simulated) email to the manager with the link to the page, where the manager can enter his feedback and decision on the candidate after the personal interview.
 
-- **Reject application or Shortlisted**: The process ends with the decision for each remaining application process instance, if the candidate is shortlisted or get an automated rejection letter. After the process is finished we return to the main employee recruitment process where the shortlisted candidates are confirmed and the final candidate is selected.
+- **Reject application or Shortlisted**: The process ends with the decision for each remaining application process instance, if the candidate is shortlisted or gets an automated rejection letter. After the process is finished we return to the main employee recruitment process where the shortlisted candidates are confirmed and the final candidate is selected.
 
 
