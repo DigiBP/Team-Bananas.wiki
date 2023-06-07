@@ -26,9 +26,9 @@ The service architecture depicts the software system used in the digitalization 
 - **Error Handling Scenario:** job can not be posted on Mastodon, a human needs to intervene to post it manually otherwise there will be no candidates for the vacancy
 - Candidates can browse the job ads on the "HR Buddy" web app
 - Upon clicking on "Apply" in the web app, the candidates are taken to a pre-filled Google Form where they can enter their details
-- **iSaaS:** the Google Form submission triggers an event-based, multi-instance expanded subtask for each applicant via Integromat / MAKE.com
+- **iSaaS:** the Google Form submission triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheet and later Make.com (Integromat)
 - **Self-service:** scheduling integration for applicants to select a suitable time window for an interview
-- **iSaaS:** Integromat (MAKE.com) possibly for starting process instances via a Google Form and posting the job ad to Mastodon
+- **iSaaS:** MAKE.com (Integromat) possibly for starting process instances via a Google Form and posting the job ad to Mastodon
 - **Automation:** automate the rejection of candidates: after 14 days in the pipeline without anyone taking action, the candidates are rejected
 - Video interview: we only do a form for HR to leave the interview feedback (but do not automate the integration with video call tools)
 - If another error scenario is required: we can simulate "error" handling for the case the final candidate rejects the employment offer and the process instance is left without candidates 
