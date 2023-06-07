@@ -1,21 +1,21 @@
 ### Process Model
 
 1. The process model is deployed on Camunda Platform 
-1. The Digisailor HR Buddy is a self-service web platform for the Hiring Manager, HR Staff and the Applicants:
+1. The Digisailor HR Buddy is a self-service web platform for the Hiring Manager, HR Staff and Applicants:
     - The app is accessed via [https://digisailors.ch/](https://digisailors.ch/)
     - Hiring Manager and HR Staff need to login (Password: ```secret```) 
-    - A new process instances is created via Camunda REST Engine API as soon as the hiring manager enter a new position title:
+    - A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
         - The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
-        - A business key is created for each position using current year, month and the slug of the position title
+        - A business key is created for each position using the current year, month, and the slug of the position title
     - Once the process instance is created the process starts, i.e., the token is moved to the first task ```generate_job_ad```
     - The first task ```generate_job_ad``` is waiting for message via topic brokerage
-    - The Hiring Manager continues in the HR Buddy App by enter key skills for the position, which are fed into the OpenAI API to auto-generate a job ad text via GPT-4
-    - The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task ```job_ad``` for given process instance from the Camdunda REST API, lock the external task, and mark it as completed. 
-    - As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employee's biographies.
+    - The Hiring Manager continues in the HR Buddy App by entering key skills for the position, which are fed into the OpenAI API to auto-generate a job ad text via GPT-4
+    - The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task ```job_ad``` for a given process instance from the Camunda REST API, lock the external task, and mark it as completed. 
+    - As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
     - If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media. 
-    - If there are no potential candidates available: the position job ad is being published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter) and realized via automated polling via the node worker app and the process is waiting for applicants.
-    - Each application is a separate process. 
-    - The process waits to receive the message whether a candiate should be considered for the shortlist.
+    - If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
+    - Each application is a separate process. Applicants can apply via the Digisailor HR Buddy App 
+    - The process waits to receive the message of whether a candidate should be considered for the shortlist.
     
     - 🔴 **TODO** to be continued... save business data to Google Sheet, publish job ad text to the topic exchange 🔴
 
