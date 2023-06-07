@@ -12,8 +12,22 @@ The first task generate_job_ad is waiting for message via topic brokerage
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7ea63900-c937-4d21-9ef7-329ee41bed47)
 The Hiring Manager continues in the HR Buddy App by entering key skills for the position, which are fed into the OpenAI API to auto-generate a job ad text via GPT-4
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d02872-c4b9-4b41-99ec-f7e10c61cdb1)
-The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task job_ad for a given process instance from the Camunda REST API, lock the external task, and mark it as completed.
+#### OpenAI API 
+
+The OpenAI API is used to generate the job ad text automatically.
+
+The implementaion of the OpenAI API is in [./app/frontend/server-middleware/ai/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/ai/api.js). We use GPT-4 model via the ```createChatCompletion``` enpoint, which is included in the OpenAI JavaScript client. The prompt is the following:
+
+```js
+  const prompt = 'Please write a job ad with basic html formatting (allowd tags: h1, h2, ul, li, p). ' +
+                 'The job ad should follow this format: Position Title, About Digisailors, Job Description, Requirements, Application. ' +
+                 `The job ad is for the company "Digisailors" based in Olten and is for a position as "${req.body.title}". ` +
+                 `The job add should include a section "About Digisailors" with the following text: "${about}". ` +
+                 (skills ? `The job add should inlcude skills related to "${skills}" and extend to related and common skills for a "${req.body.title}". ` : '') +
+                 'The applicants should apply online via "HR Buddy" on https://digisailors.ch/:'
+```
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/4d10e83c-6424-4243-8b61-a5c1652db1ab)
+The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task job_ad for a given process instance from the Camunda REST API, lock the external task, and mark it as completed.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/c6af4f86-7276-4b79-816b-316e5e329c92)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/f29c217d-1494-4e37-a202-088878c52984)
 As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
@@ -22,6 +36,13 @@ If potential internal candidates are available: the user task will be started by
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6818699e-f70e-4a27-b3b6-f5a31f81bf95)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/1d04c35b-f0e3-4af7-ab0c-e5fc2ae37f7b)
 If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
+#### Mastodon API
+
+We simulate posting the job ad to Mastodon social media network (free, open-source alternative to Twitter). This task is fully automated through a poller that connects to Camunda and waits for new tasks in the topic ```publish_social_media```. As soon as a new message (respectively: external task) is published on this topic, the automation grabs and locks the tasks, posts the tweet text against the Mastodon REST API and completes the external tasks (so that the token moves to the next stage of accepting candidate applications).
+
+The implementation is in [./app/automation/entrypoint.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/automation/entrypoint.js)
+
+The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@digisailors](https://mstdn.social/@digisailors)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8d879d45-2be8-4e68-89c6-0c3e0d69dddc)
 Each application is a separate process.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
@@ -32,6 +53,7 @@ The Google Forms triggers an event-based, multi-instance expanded subtask for ea
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/b3a7cbb1-fc14-43f7-a51c-72cffdcf6158)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7a17f15c-eab3-41ca-aa12-c81e0026b380)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8b346035-d15f-428e-b7ea-8a9b1e2b0b76)
+The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/e1f7e227-de5f-4005-8c06-58eeba64a867)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c6ea778-9dbf-4c89-8008-c983b8c59be7)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6f31eb3b-8d47-457a-9a78-27bf3cb8e37a)
