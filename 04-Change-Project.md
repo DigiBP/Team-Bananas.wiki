@@ -1,9 +1,9 @@
 # Creativity of the Solution
 
-We choose a universal business process that is occurring in every company, namely the HR recruitment process. While the choice of the process is not creative, we aim to bring creative solutions to the process:
+We chose an universal business process that is occurring in every company, namely the HR recruitment process. While the choice of the process is not creative, we aim to bring creative and innovative solutions to the process:
 
 * **Posting Job Ads.** As we do not have accounts with hiring platforms (such as LinkedIn Recruiter or jobs.ch), we simulate the posting of the job ad by using the Mastodon social media (an open source Twitter alternative).
-* **Generating Job Ads.** We use an engineered prompt for GPT-4 (OpenAI, San Francisco, CA, USA) to generate the job ads with HTML formatting based on the position title and a few skills keywords that the hiring manager can enter. We added a fun feature: you can choose the English language that you want to use for the job ad. Besides exotic variants, such as Pirate English, or Yoda English, we have spoken to a HR project manager that mentioned that for some lower-level positions, it is indeed a problem that sometimes job ad templates use very formal English. This is not very accessible to that target group. Thus we have added an option for "Simple English" that can be used for positions with lower requirements.
+* **Generating Job Ads.** We use an engineered prompt for GPT-4 (OpenAI, San Francisco, CA, USA) to generate the job ads with HTML formatting based on the position title and a few skill keywords that the hiring manager can enter. Additionally, we added a fun feature: you can choose the English language that you want to use for the job ad. Besides exotic variants, such as Pirate English, or Yoda English, we have spoken to a HR project manager that mentioned that for some lower-level positions, it is indeed a problem that sometimes job ad templates are using very formal English. This is not very accessible to that target group. Thus we have added an option for "Simple English" that can be used for positions with lower requirements.
 
 # Service Architecture
 
