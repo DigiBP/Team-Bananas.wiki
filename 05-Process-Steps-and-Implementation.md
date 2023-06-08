@@ -12,6 +12,9 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
    * The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
 
 
+***
+
+
 
 # Creating a New Process Instance
 
@@ -24,6 +27,9 @@ Once the process instance is created the process starts, i.e., the token is move
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/01_manager_start_process.png)
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/02_manager_add_position_details.png)
+
+
+***
 
 
 # Generating Job Ad with Generative AI (GPT-4)
@@ -40,11 +46,11 @@ The OpenAI API is used to generate the job ad text automatically. The implementa
 The pre-engineered prompt is the following and is filled with the process variables:
 
 ```js
-  const prompt = 'Please write a job ad with basic html formatting (allowd tags: h1, h2, ul, li, p). ' +
+  const prompt = 'Please write a job ad with basic html formatting (allowed tags: h1, h2, ul, li, p). ' +
                  'The job ad should follow this format: Position Title, About Digisailors, Job Description, Requirements, Application. ' +
                  `The job ad is for the company "Digisailors" based in Olten and is for a position as "${req.body.title}". ` +
                  `The job add should include a section "About Digisailors" with the following text: "${about}". ` +
-                 (skills ? `The job add should inlcude skills related to "${skills}" and extend to related and common skills for a "${req.body.title}". ` : '') +
+                 (skills ? `The job add should include skills related to "${skills}" and extend to related and common skills for a "${req.body.title}". ` : '') +
                  'The applicants should apply online via "HR Buddy" on https://digisailors.ch/:'
 ```
 
@@ -59,7 +65,7 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 
 # Internal Candidate Check
 
-As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff checks whether there are suitable internal candidates. This check is based on a vector similarity search performed in Weviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies.
+As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff checks whether there are suitable internal candidates. This check is based on a vector similarity search performed in Weaviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies.
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png)
 
@@ -75,9 +81,15 @@ If there are no internal candidates that match with the position, the HR Staff c
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08a_hr_staff_confirm_no_internal_candidates.png)
 
+
+***
+
+
 # Posting The Job Ad
 
-If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
+If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via a Node worker app that implements the Camunda Client for Javascript.
+
+From that moment on the main process instance will be waiting for applicants. It is realized as a message receiving task: the HR Staff can click a button in the UI to close the process for new applications, which will post the message ```bananas_enough_applications```to the process instance. When this message is received, the token will move to the next task.
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/09_worker_bot_picks_up_task_to_post_job_ad.png)
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/10_automated_job_ad_post_on_mastodon.png)
@@ -90,6 +102,7 @@ We simulate posting the job ad to Mastodon social media network (free, open-sour
 The implementation is in [./app/automation/entrypoint.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/automation/entrypoint.js)
 
 The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@digisailors](https://mstdn.social/@digisailors)
+
 
 
 
