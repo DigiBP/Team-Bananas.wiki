@@ -7,13 +7,13 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
 * Communication between process participants is done over email.
 * An email server is simulated and catches all messages in a web-based interface: [https://mail.digisailors.ch/](https://mail.digisailors.ch/) 
 * There are two processes:
-** The main process is called ```employee_recruitment_to_be``` and encapsulates the process from hiring manager wishing to fill a new position, until the contract is sent to the candidate that is accepted.
-** A subprocess ```employee_recruitment_applicants_process``` is started for each applicant that applies for a position.
-** The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
+   * The main process is called ```employee_recruitment_to_be``` and encapsulates the process from hiring manager wishing to fill a new position, until the contract is sent to the candidate that is accepted.
+   * A subprocess ```employee_recruitment_applicants_process``` is started for each applicant that applies for a position.
+   * The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
 
-***
 
-# Creating New Process Instance
+
+# Creating a New Process Instance
 
 A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
 The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
@@ -23,18 +23,24 @@ A business key is created for each position using the current year, month, and t
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c4896f7-0494-4b04-a65f-3de4070b6252)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7eb7aa7e-b318-40f4-b8bf-31b3ee63fa4e)
 
-***
+Once the process instance is created the process starts, i.e., the token is moved to the first task ```generate_job_ad```.
 
-Once the process instance is created the process starts, i.e., the token is moved to the first task generate_job_ad
-The first task generate_job_ad is waiting for message via topic brokerage
+The first task ```generate_job_ad``` is waiting for message via topic brokerage (i.e., it is implemented as an external service task that is locked and completed via Camunda Client once it was executed).
+ 
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7ea63900-c937-4d21-9ef7-329ee41bed47)
-The Hiring Manager continues in the HR Buddy App by entering key skills for the position, which are fed into the OpenAI API to auto-generate a job ad text via GPT-4
+
+
+# Generating Job Ad with Generative AI (GPT-4)
+
+The Hiring Manager continues in the HR Buddy App by entering key skills for the position, which are fed into a pre-engineered prompt for the OpenAI GPT-4 API. The GPT-4 is used to auto-generate a job ad text in proper HTML formatting.
+ 
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d02872-c4b9-4b41-99ec-f7e10c61cdb1)
-#### OpenAI API 
 
-The OpenAI API is used to generate the job ad text automatically.
+## Prompt Engineering to Create Job As
 
-The implementaion of the OpenAI API is in [./app/frontend/server-middleware/ai/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/ai/api.js). We use GPT-4 model via the ```createChatCompletion``` enpoint, which is included in the OpenAI JavaScript client. The prompt is the following:
+The OpenAI API is used to generate the job ad text automatically. The implementation of the OpenAI API is in [./app/frontend/server-middleware/ai/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/ai/api.js). We use the GPT-4 model via OpenAI's ```createChatCompletion``` endpoint, which is included in the OpenAI JavaScript client.
+
+The pre-engineered prompt is the following and is filled with the process variables:
 
 ```js
   const prompt = 'Please write a job ad with basic html formatting (allowd tags: h1, h2, ul, li, p). ' +
