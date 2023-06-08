@@ -7,7 +7,7 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
 * Communication between process participants is done over email.
 * An email server is simulated and catches all messages in a web-based interface: [https://mail.digisailors.ch/](https://mail.digisailors.ch/) 
 * There are two processes:
-   * The main process is called ```employee_recruitment_to_be``` and encapsulates the process from hiring manager wishing to fill a new position, until the contract is sent to the candidate that is accepted.
+   * The main process is called ```employee_recruitment_to_be``` and encapsulates the process from the Hiring Manager wishing to fill a new position until the contract is sent to the candidate that is accepted.
    * A subprocess ```employee_recruitment_applicants_process``` is started for each applicant that applies for a position.
    * The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
 
@@ -119,7 +119,7 @@ We simulate posting the job ad to Mastodon social media network (free, open-sour
 
 The implementation is in [./app/automation/entrypoint.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/automation/entrypoint.js)
 
-The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@digisailors](https://mstdn.social/@digisailors)
+The Mastodon account with the tweets is to be found on [https://mstdn.social/@digisailors](https://mstdn.social/@digisailors)
 
 
 
@@ -127,7 +127,7 @@ The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@d
 
 ## Position Listing and Google Forms to Apply
 
-The potential applicants can browse job ads from the Digisailors aiHR Buddy website. The detail page of a job add includes an "Apply" button.
+The potential applicants can browse job ads from the Digisailors aiHR Buddy website. The detail page of a job ad includes an "Apply" button.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/11_applicant_position_listing.png">
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/11_applicant_position_listing.png">
@@ -137,22 +137,22 @@ The potential applicants can browse job ads from the Digisailors aiHR Buddy webs
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/12_applicant_single_position_with_apply_button.png">
 </a>
 
-The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key and the position's process instance ID from Camdunda (this is required to later identify which position an applicant actually applied for).
+The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key, and the position's process instance ID from Camdunda (this is required to later identify which position an applicant actually applied for).
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png">
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png">
 </a>
 
-The applicant can fill out the Google Form and submit it.
+The applicant can fill out the Google Forms and submit it.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/14_applicant_fills_in_form_to_apply.png">
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/14_applicant_fills_in_form_to_apply.png">
 </a>
 
 
-## Google Sheet and MAKE Scenario
+## Google Sheets and MAKE Scenario
 
-Whenever an applicant fills in the Google Forms and submits it, it will be saved as a new row in a Google Sheets. The Google Sheets additionally contains a formula that scores the applicant according to the decision logic table of the process model. The Google Sheets is connected to MAKE.com via Integromat, which triggers a MAKE Scenario that starts a new process instance in Camunda for each applicant
+Whenever an applicant fills in the Google Forms and submits it, it will be saved as a new row in Google Sheets. The Google Sheets additionally contains a formula that scores the applicant according to the decision logic table of the process model. The Google Sheets is connected to MAKE.com via Integromat, which triggers a MAKE Scenario that starts a new process instance in Camunda for each applicant
 
 * The [formulas used in the Google Sheet](https://github.com/DigiBP/Team-Bananas/blob/main/docs/google-sheet-scording-formula.txt) are available from the repository.
 * The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
@@ -182,13 +182,13 @@ The HR staff can also manually control the timing to close the position for appl
 # Application Screening process
 
 ## Hold screening interview
-All applicant dossiers are screen automatically via predefined business rules in the google sheet. If a candidate is categorized in category A he well be in the next round, where an online screening interview is done. The HR Staff can use the following questions as a basis for the interview: 
+All applicant dossiers are screened automatically via predefined business rules in Google Sheets. If a candidate is categorized in category A he will be in the next round, where an online screening interview is done. The HR Staff can use the following questions as a basis for the interview: 
 Can you confirm your eligibility to work in [country/region]?
 Are you comfortable with the salary range provided in the job description?
 Are you available to work the required hours/schedule for this position?
 Are you willing to undergo a background check and/or drug test if required?
 Do you have any upcoming commitments or planned absences that may impact your ability to start working within the next [timeframe]?
-For sure there should also be some specific questions about the needed skills. The HR Staff then got the possibility to directly write down the interview notes in the tool. Finally he/she decides if the candidate is rejected or taken into the next round.
+For sure there should also be some specific questions about the needed skills. The HR Staff then got the possibility to directly write down the interview notes in the tool. Finally, he/she decides if the candidate is rejected or taken into the next round.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/18_hr_staff_conduct_screening_interview.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/18_hr_staff_conduct_screening_interview.png">
@@ -204,7 +204,7 @@ The applicant receives then the email with the information that the screening in
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19b_applicant_informed_by_email_to_book_interview_slot.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19b_applicant_informed_by_email_to_book_interview_slot.png">
 </a>
-The booking overview is linked with the calendar of the Hiring Manager so that the candidates see only time slots which fit for the Hiring Manager and only see available slots. 
+The booking overview is linked with the calendar of the Hiring Manager so that the candidates see only time slots that fit for the Hiring Manager and only see available slots. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/20_applicant_screen_to_book_slot_or_withdraw.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/20_applicant_screen_to_book_slot_or_withdraw.png">
 </a>
@@ -216,23 +216,23 @@ If a candidate chose a time slot and confirms via "book" button, a bot will auto
 </a>
 
 ## Inform manager of interview slot
-If a candidate booked a time slot the Hiring Manager gets an automatic notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
+If a candidate booked a time slot the Hiring Manager gets an automatic notification via mail with the information, about which candidate booked which time slot. So the Hiring Manager can plan and prepare for the second interview.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21b_manager_informed_by_email_of_interview_slot.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21b_manager_informed_by_email_of_interview_slot.png">
 </a>
 
 ## Hold personal interview
-In this step the personal interview (round 2) is held with the candidate. The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally, he also decides if the candidate will be rejected or shortlisted.
+In this step, the personal interview (round 2) is held with the candidate. The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally, he also decides if the candidate will be rejected or shortlisted.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/22_manager_conducts_second_interview.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/22_manager_conducts_second_interview.png">
 </a>
-The Hiring Manager is again asked if he really want to have the shown candidate on the shortlist. He have to confirm via "Confirm Shortlist" button. 
+The Hiring Manager is again asked if he really wants to have the shown candidate on the shortlist. He has to confirm via "Confirm Shortlist" button. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/23_hr_staff_confirms_shortlisted_candidates.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/23_hr_staff_confirms_shortlisted_candidates.png">
 </a>
 
-## Finalize and confirm shortlist
-The Hiring Manager then automatically gets an email with the information that the interviews have been completed. There is also again the link provided for the feedback area, if the Hiring Manager have not yet documented his feedback.
+## Finalize and confirm the shortlist
+The Hiring Manager then automatically gets an email with the information that the interviews have been completed. There is also again the link provided for the feedback area if the Hiring Manager has not yet documented his feedback.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/24_email_to_manager_asking_to_confirm_shortlist_order.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/24_email_to_manager_asking_to_confirm_shortlist_order.png">
 </a>
@@ -242,27 +242,27 @@ In this step the Hiring Manager will confirm the shortlist and also the shortlis
 </a>
 
 ## Send job offer
-In the next automated step a bot takes the information from the shortlist and sends an automatical generated email to the candidate of the first position of the shortlist. 
+In the next automated step, a bot takes the information from the shortlist and sends an automatical generated email to the candidate of the first position on the shortlist. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26a_worker_bot_sends_email_with_job_offer.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26a_worker_bot_sends_email_with_job_offer.png">
 </a>
-The candidate receives the email with the job offer including all details like stat date, salary, bonus, contract type... There are also two different links provided which are used for the decision of the candidate. The candidate choose between green "Accept" and red "Reject".
+The candidate receives the email with the job offer including all details like start date, salary, bonus, contract type... There are also two different links provided which are used for the decision of the candidate. The candidate chooses between green "Accept" and red "Reject".
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26b_candidate_receives_job_offer_email.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26b_candidate_receives_job_offer_email.png">
 </a>
 
 ## Wait for acceptance or rejection
-This is the window which is shown if the candidate clicks on the linkt "To accept the offer". The candidate finally confirms his decision if he press the button. 
+This is the window that is shown if the candidate clicks on the link "To accept the offer". The candidate finally confirms his decision if he presses the button. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27a_applicant_screen_to_accept_job_offer.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27a_applicant_screen_to_accept_job_offer.png">
 </a>
-This is the window which is shown if the candidate clicks on the linkt "To reject the offer". The candidate finally confirms his decision if he press the button. 
+This is the window that is shown if the candidate clicks on the link "To reject the offer". The candidate finally confirms his decision if he presses the button. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27b_applicant_screen_to_reject_job_offer.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27b_applicant_screen_to_reject_job_offer.png">
 </a>
 
-## Select next candidate from shortlist
-If a candidate rejected the job offer this is an escalation szenario within the process. Then the bot will automatically chose the next person on the short list and send this candidate a job offer. This escalation if candidates reject is as long done as there are candidates on the shortlist. If all candidates reject the process ends with "Recruitment cancelled". A possibility would then be to consider the waiting list or start the process new. 
+## Select the next candidate from the shortlist
+If a candidate rejects the job offer this is an escalation scenario within the process. Then the bot will automatically choose the next person on the shortlist and send this candidate a job offer. This escalation, if candidates reject, is as long done as there are candidates on the shortlist. If all candidates reject the process ends with "Recruitment cancelled". A possibility would then be to consider the waiting list or start the process new. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
 </a>
