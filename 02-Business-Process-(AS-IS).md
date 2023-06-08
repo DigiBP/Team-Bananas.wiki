@@ -44,4 +44,6 @@ The AS-IS process has been reviewed and the following issues found should be tac
 
 ***
 
-**Next Chapter:** [03 Business Process (TO BE)](https://github.com/DigiBP/Team-Bananas/wiki/03-Business-Process-(TO-BE))
+**Next Chapter:** [03 Business Processes (TO BE)](https://github.com/DigiBP/Team-Bananas/wiki/03-Business-Processes-(TO-BE))
+
+***
