@@ -115,27 +115,40 @@ The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@d
 # Application Process for Applicants
 
 
+The potential applicants can browse job ads from the Digisailors aiHR Buddy website. The detail page of a job add includes an "Apply" button.
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/11_applicant_position_listing.png)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/12_applicant_single_position_with_apply_button.png)
+
+The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key and the position's process instance ID from Camdunda (this is required to later identify which position an applicant actually applied for). The applicant can fill out the Google Form and submit it.
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png)
+
+
+
+
 Each application is a separate process.
 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d387d1-02cd-4600-9f00-e3c384864ee6)
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 And each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/eca2c070-30aa-42f1-92cd-cfae131e99a4)
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/b3a7cbb1-fc14-43f7-a51c-72cffdcf6158)
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat). The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7a17f15c-eab3-41ca-aa12-c81e0026b380)
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8b346035-d15f-428e-b7ea-8a9b1e2b0b76)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/e1f7e227-de5f-4005-8c06-58eeba64a867)
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c6ea778-9dbf-4c89-8008-c983b8c59be7)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 Here are a few pre-screening questions that we can use for the pre-check:
@@ -148,35 +161,31 @@ Here are a few pre-screening questions that we can use for the pre-check:
 
 
 These questions can help the company gather essential information about each applicant's qualifications and compatibility with the job requirements. It can also help to narrow down the candidate pool before conducting in-depth interviews.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6f31eb3b-8d47-457a-9a78-27bf3cb8e37a)
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/15f382ad-6738-43aa-a194-9289864b27de)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 If a candidate passed the first screening he/she gets a notification per mail that he/she can have a second interview. Within the mail there is a link where the candidate can book a time slot. 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8bef2480-583c-4e33-8931-cc1d2c2a4bfd)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 The booking overview is linked with the calender of the Hiring Manager so that the candidates see only time slots which fit for the Hiring Manager and only see available slots. 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/0a1c7376-bebb-4f40-98a0-486207441a11) 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/98edfb6d-7092-4291-b409-e4fdeccae456)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx) 
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 If a candidate booked a time slot the Hiring Manager gets an automatical notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3ebc95e8-8d83-467a-8807-752c1a7a7059)
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+
 
 
 The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally he also decides if the candidate will be rejected or shortlisted.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/cd719f66-aac1-4bc6-99b8-1287be43ec7c)
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 
-# API Interfaces
-
-## Camunda REST Engine
-
-The Camunda REST Engine API is used to create a new process instance and handle external tasks (fetch external task for process instance, lock and mark as completed).
-
-The implementation is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
 
 ***
 
