@@ -1,4 +1,4 @@
-The process model is deployed on the Camunda Platform. The **Digisailor aiHR Buddy** is a self-service web platform for the Hiring Manager, HR Staff members, and Applicants:
+The process model is deployed on the Camunda Platform. The **Digisailor aiHR Buddy** is a self-service web platform as a user-centric interface to the process and can be accessed by the Hiring Manager, the HR Staff members, and Applicants alike:
 
 * The app is accessed via https://digisailors.ch/
 * The Hiring Manager and HR Staff need to login (Password: ```secret```)
