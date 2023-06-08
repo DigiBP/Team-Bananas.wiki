@@ -69,19 +69,19 @@ If potential internal candidates are available: the user task will be started by
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png)
 
+## Has No Suitable Internal Candidates
+
 If there are no internal candidates that match with the position, the HR Staff confirms that the process can go into the next stage, which is to advertise the job ad on the Internet. As we do not have paid accounts with platforms such as Jobs.ch or LinkedIn, we post a tweet on the social media Mastodon using its API as a proof-of-concept of the automation potential of this step.
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08a_hr_staff_confirm_no_internal_candidates.png)
 
-
-***
-***
-***
-
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/1d04c35b-f0e3-4af7-ab0c-e5fc2ae37f7b)
+# Posting The Job Ad
 
 If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8d879d45-2be8-4e68-89c6-0c3e0d69dddc)
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/09_worker_bot_picks_up_task_to_post_job_ad.png)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/10_automated_job_ad_post_on_mastodon.png)
+
 
 ## Mastodon API
 
@@ -90,7 +90,19 @@ We simulate posting the job ad to Mastodon social media network (free, open-sour
 The implementation is in [./app/automation/entrypoint.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/automation/entrypoint.js)
 
 The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@digisailors](https://mstdn.social/@digisailors)
+
+
+
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
+
+
+
+
+***
+***
+***
+
+
 
 
 Each application is a separate process.
