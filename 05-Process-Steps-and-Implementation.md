@@ -167,19 +167,6 @@ Whenever an applicant fills in the Google Forms and submits it, it will be saved
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/16_time_make_scenario_pick_up_form_entry_to_start_applicant_process.png">
 </a>
 
-
-
-
-***
-***
-***
-
-
-
-
-# HR Staff Evaluates Applications
-
-
 The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/17a_hr_staff_upgrade_waitlist_candidate_category_B_to_A.png">
@@ -190,7 +177,7 @@ The HR staff can also manually control the timing to close the position for appl
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/17b_hr_staff_candidate_category_A_hold_interview.png">
 </a>
 
-# Hold screening interview
+## Hold screening interview
 All applicant dossiers are screen automatically via predefined business rules in the google sheet. If a candidate is categorized in category A he well be in the next round, where an online screening interview is done. The HR Staff can use the following questions as a basis for the interview: 
 Can you confirm your eligibility to work in [country/region]?
 Are you comfortable with the salary range provided in the job description?
@@ -203,7 +190,7 @@ For sure there should also be some specific questions about the needed skills. T
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/18_hr_staff_conduct_screening_interview.png">
 </a>
 
-# Invite for personal interview
+## Invite for personal interview
 If the HR staff clicks on the button "Proceed to next round" a bot will automatically generate an email, which is sent to the applicant.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19a_worker_bot_picks_up_task_to_send_email_to_applicant.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19a_worker_bot_picks_up_task_to_send_email_to_applicant.png">
@@ -218,19 +205,19 @@ The booking overview is linked with the calendar of the Hiring Manager so that t
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/20_applicant_screen_to_book_slot_or_withdraw.png">
 </a>
 
-# Wait for booking
+## Wait for booking
 If a candidate chose a time slot and confirms via "book" button, a bot will automatically generate an email, which is sent to the Manager.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21a_worker_bot_picks_up_task_to_send_email_to_manager.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21a_worker_bot_picks_up_task_to_send_email_to_manager.png">
 </a>
 
-# Inform manager of interview slot
+## Inform manager of interview slot
 If a candidate booked a time slot the Hiring Manager gets an automatic notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21b_manager_informed_by_email_of_interview_slot.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21b_manager_informed_by_email_of_interview_slot.png">
 </a>
 
-# Hold personal interview
+## Hold personal interview
 In this step the personal interview (round 2) is held with the candidate. The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally, he also decides if the candidate will be rejected or shortlisted.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/22_manager_conducts_second_interview.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/22_manager_conducts_second_interview.png">
@@ -240,7 +227,7 @@ The Hiring Manager is again asked if he really want to have the shown candidate 
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/23_hr_staff_confirms_shortlisted_candidates.png">
 </a>
 
-# Finalize and confirm shortlist
+## Finalize and confirm shortlist
 The Hiring Manager then automatically gets an email with the information that the interviews have been completed. There is also again the link provided for the feedback area, if the Hiring Manager have not yet documented his feedback.
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/24_email_to_manager_asking_to_confirm_shortlist_order.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/24_email_to_manager_asking_to_confirm_shortlist_order.png">
@@ -250,7 +237,7 @@ In this step the Hiring Manager will confirm the shortlist and also the shortlis
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/25_manager_confirms_shortlist_order.png">
 </a>
 
-# Send job offer
+## Send job offer
 In the next automated step a bot takes the information from the shortlist and sends an automatical generated email to the candidate of the first position of the shortlist. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26a_worker_bot_sends_email_with_job_offer.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26a_worker_bot_sends_email_with_job_offer.png">
@@ -260,7 +247,7 @@ The candidate receives the email with the job offer including all details like s
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26b_candidate_receives_job_offer_email.png">
 </a>
 
-# Wait for acceptance or rejection
+## Wait for acceptance or rejection
 This is the window which is shown if the candidate clicks on the linkt "To accept the offer". The candidate finally confirms his decision if he press the button. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27a_applicant_screen_to_accept_job_offer.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27a_applicant_screen_to_accept_job_offer.png">
@@ -270,7 +257,7 @@ This is the window which is shown if the candidate clicks on the linkt "To rejec
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27b_applicant_screen_to_reject_job_offer.png">
 </a>
 
-# Select next candidate from shortlist
+## Select next candidate from shortlist
 If a candidate rejected the job offer this is an escalation szenario within the process. Then the bot will automatically chose the next person on the short list and send this candidate a job offer. This escalation if candidates reject is as long done as there are candidates on the shortlist. If all candidates reject the process ends with "Recruitment cancelled". A possibility would then be to consider the waiting list or start the process new. 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
