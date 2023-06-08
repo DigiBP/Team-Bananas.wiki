@@ -12,9 +12,6 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
    * The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
 
 
-***
-
-
 
 # Creating a New Process Instance
 
@@ -28,8 +25,6 @@ Once the process instance is created the process starts, i.e., the token is move
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/01_manager_start_process.png)
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/02_manager_add_position_details.png)
 
-
-***
 
 
 # Generating Job Ad with Generative AI (GPT-4)
@@ -60,8 +55,6 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/06_manager_is_done.png)
 
 
-***
-
 
 # Internal Candidate Check
 
@@ -81,8 +74,6 @@ If there are no internal candidates that match with the position, the HR Staff c
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08a_hr_staff_confirm_no_internal_candidates.png)
 
-
-***
 
 
 # Posting The Job Ad
@@ -125,14 +116,14 @@ The applicant can fill out the Google Form and submit it.
 
 ## Google Sheet and MAKE Scenario
 
+Whenever an applicant fills in the Google Forms and submits it, it will be saved as a new row in a Google Sheets. The Google Sheets additionally contains a formula that scores the applicant according to the decision logic table of the process model. The Google Sheets is connected to MAKE.com via Integromat, which triggers a MAKE Scenario that starts a new process instance in Camunda for each applicant
 
-Whenever an applicant fills in the Google Forms and submits it, it will be saved as a new row in a Google Sheets. The Google Sheets additionally contains a formula that scores the applicant according to the decision logic table of the process model. The Google Sheets is connected to MAKE.com via Integromat, which triggers a MAKE Scenario that starts a new process instance in Camunda for each applicant. The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
+* The [formulas used in the Google Sheet](https://github.com/DigiBP/Team-Bananas/blob/main/docs/google-sheet-scording-formula.txt) are available from the repository.
+* The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15a_google_form_with_scoring_and_category_decision_A_B_C.png)
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15b_google_sheet_scoring_formula.png)
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/16_time_make_scenario_pick_up_form_entry_to_start_applicant_process.png)
-
-
 
 
 
