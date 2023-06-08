@@ -10,5 +10,5 @@ The **Digisailors aiHR Buddy** web application to interact with the process can 
 * [03 Business Processes (TO BE)](https://github.com/DigiBP/Team-Bananas/wiki/03-Business-Processes-(TO-BE))
 * [04 Change Project and Appreciation](https://github.com/DigiBP/Team-Bananas/wiki/04-Change-Project-and-Appreciation)
 * [05 Process Steps and Implementation](https://github.com/DigiBP/Team-Bananas/wiki/05-Process-Steps-and-Implementation)
-* [09 Coachings](https://github.com/DigiBP/Team-Bananas/wiki/09-Coachings)
+* [06 Coachings](https://github.com/DigiBP/Team-Bananas/wiki/06-Coachings)
 
