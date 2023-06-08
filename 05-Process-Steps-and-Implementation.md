@@ -190,10 +190,6 @@ The HR staff can also manually control the timing to close the position for appl
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/17b_hr_staff_candidate_category_A_hold_interview.png">
 </a>
 
-
-
-
-# TODO - REWORK, CONSIDER CONTENT OF SCREENSHOTS AND DOCUMENTATIONS ADDED ON THE CAMUNDA MODEL!!
 # Hold screening interview
 All applicant dossiers are screen automatically via predefined business rules in the google sheet. If a candidate is categorized in category A he well be in the next round, where an online screening interview is done. The HR Staff can use the following questions as a basis for the interview: 
 Can you confirm your eligibility to work in [country/region]?
