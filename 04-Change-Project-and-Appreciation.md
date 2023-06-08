@@ -18,7 +18,7 @@ The service architecture depicts the software system used in the digitalization 
 
 # Scope of the Process Improvements and Digitization
 
-- We created a user-centric interface to the process: a small web app with the name "aiHR Buddy" is used by hiring managers, HR staff and applicants alike to interact with the process.
+- **User-Centricity:** We created a user-centric interface to the process: a small web app with the name "aiHR Buddy" is used by hiring managers, HR staff and applicants alike to interact with the process.
   - hiring manager enters job title, office, and department
   - hiring manager adds a few required skills
 -  **Automation I:** based on the position title and a few skills that the hiring manager is asked to fill in, a job ad is fully automatically generated using OpenAI API GPT-4 model. The generated job ad is fully formatted in proper HTML.
