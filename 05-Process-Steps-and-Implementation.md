@@ -13,7 +13,7 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
 
 
 
-# Creating a New Process Instance
+# Creating a New Employee Recruitment Process Instance
 
 A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
 The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
@@ -31,7 +31,7 @@ Once the process instance is created the process starts, i.e., the token is move
 </a>
 
 
-# Generating Job Ad with Generative AI (GPT-4)
+## Generating Job Ad with Generative AI (GPT-4)
 
 The first task after the process started is ```generate_job_ad```. It is implemented as an external service task that is locked and completed via Camunda Client once it was executed in the user interface by the hiring manager.
 
@@ -70,7 +70,7 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 
 
 
-# Identify potential internal candidates
+## Identify potential internal candidates
 
 As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff checks whether there are suitable internal candidates. This check is based on a vector similarity search performed in Weaviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies.
 
@@ -79,7 +79,7 @@ As soon as the job ad is defined, the HR Staff member takes over the process ins
 </a>
 
 
-## Has Internal Candidates (Clarify interest of internal candidates)
+### Has Internal Candidates (Clarify interest of internal candidates)
 
 If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position.
 
@@ -87,7 +87,7 @@ If potential internal candidates are available: the user task will be started by
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png">
 </a>
 
-## Has No Suitable Internal Candidates
+### Has No Suitable Internal Candidates
 
 If there are no internal candidates that match with the position, the HR Staff confirms that the process can go into the next stage, which is to advertise the job ad on the Internet. As we do not have paid accounts with platforms such as Jobs.ch or LinkedIn, we post a tweet on the social media Mastodon using its API as a proof-of-concept of the automation potential of this step.
 
@@ -97,7 +97,7 @@ If there are no internal candidates that match with the position, the HR Staff c
 
 
 
-# Advertise position on social media 
+## Advertise position on social media 
 
 If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via a Node worker app that implements the Camunda Client for Javascript.
 
@@ -111,7 +111,7 @@ From that moment on the main process instance will be waiting for applicants. It
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/10_automated_job_ad_post_on_mastodon.png">
 </a>
 
-## Mastodon API
+### Mastodon API
 
 We simulate posting the job ad to Mastodon social media network (free, open-source alternative to Twitter). This task is fully automated through a poller that connects to Camunda and waits for new tasks in the topic ```publish_social_media```. As soon as a new message (respectively: external task) is published on this topic, the automation grabs and locks the tasks, posts the tweet text against the Mastodon REST API and completes the external tasks (so that the token moves to the next stage of accepting candidate applications).
 
