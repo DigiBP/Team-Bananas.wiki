@@ -1,4 +1,4 @@
-Welcome to the Team-Bananas 🍌🍌 wiki! Please use the navigation on the right-hand side to explore the process and project documentation in this wiki. ➡️
+Welcome to the Team-Bananas 🍌🍌 Wiki! Please use the navigation on the right-hand side to explore the process and project documentation in this wiki. ➡️
 
 The **Digisailors aiHR Buddy** web application to interact with the process can be accessed via [https://digisailors.ch/](https://digisailors.ch/). The password to access the Hiring Manager and/or HR Staff functions is ```secret```.
 
