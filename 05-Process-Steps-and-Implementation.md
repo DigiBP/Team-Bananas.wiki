@@ -57,16 +57,27 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 ***
 
 
+# Internal Candidate Check
 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/f29c217d-1494-4e37-a202-088878c52984)
+As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff checks whether there are suitable internal candidates. This check is based on a vector similarity search performed in Weviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies.
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png)
+
+## Has Internal Candidates
+
+If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position.
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png)
+
+If there are no internal candidates that match with the position, the HR Staff confirms that the process can go into the next stage, which is to advertise the job ad on the Internet. As we do not have paid accounts with platforms such as Jobs.ch or LinkedIn, we post a tweet on the social media Mastodon using its API as a proof-of-concept of the automation potential of this step.
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08a_hr_staff_confirm_no_internal_candidates.png)
 
 
-As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3b11c83e-e162-41a3-b4b8-1be38354630c)
+***
+***
+***
 
-
-If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6818699e-f70e-4a27-b3b6-f5a31f81bf95)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/1d04c35b-f0e3-4af7-ab0c-e5fc2ae37f7b)
 
 If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
