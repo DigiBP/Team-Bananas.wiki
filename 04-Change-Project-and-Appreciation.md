@@ -27,7 +27,9 @@ The service architecture depicts the software system used in the digitalization 
     - A candidates are on the interview and shortlist track.
     - B candidates are on the waitlist and can be upgraded to A or downgraded to C anytime.
     - C candidates are automatically rejected. 
-- **Error Handling Scenario:** the error handling relates to a business error (not a technical error such as a bug). The process-related errors that can happen is that no candidate is left that could accept the job offer. We have implemented an error handling using embedded subprocess for the job offering steps that include decision gateways that can lead to an error end event. On thee boundaries of the subprocess we listen for these events and react accordingly: candidate declined job offer --> take next candidate from shortlist to offer job to. No candidate left on shortlist: complete the process as "Recruitment cancelled" end event.
+- **Error Handling Scenario:** the error handling relates to a business error (not a technical error such as a bug). The process-related errors that can happen is that no candidate is left that could accept the job offer. We have implemented an error handling using embedded subprocess for the job offering steps that include decision gateways that can lead to an error end event. On thee boundaries of the subprocess we listen for these events and react accordingly:
+    - Candidate declined job offer --> take next candidate from shortlist to offer job to
+    - No candidate left on the shortlist --> complete the process via the "Recruitment cancelled" end event
 
 - Candidates can browse the job ads on the "HR Buddy" web app
 - Upon clicking on "Apply" in the web app, the candidates are taken to a pre-filled Google Form where they can enter their details
