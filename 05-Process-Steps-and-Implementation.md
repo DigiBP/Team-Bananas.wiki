@@ -36,6 +36,7 @@ The Hiring Manager continues in the HR Buddy App by entering key skills for the 
  
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d02872-c4b9-4b41-99ec-f7e10c61cdb1)
 
+
 ## Prompt Engineering to Create Job As
 
 The OpenAI API is used to generate the job ad text automatically. The implementation of the OpenAI API is in [./app/frontend/server-middleware/ai/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/ai/api.js). We use the GPT-4 model via OpenAI's ```createChatCompletion``` endpoint, which is included in the OpenAI JavaScript client.
@@ -50,18 +51,27 @@ The pre-engineered prompt is the following and is filled with the process variab
                  (skills ? `The job add should inlcude skills related to "${skills}" and extend to related and common skills for a "${req.body.title}". ` : '') +
                  'The applicants should apply online via "HR Buddy" on https://digisailors.ch/:'
 ```
+
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/4d10e83c-6424-4243-8b61-a5c1652db1ab)
+
+
 The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task job_ad for a given process instance from the Camunda REST API, lock the external task, and mark it as completed.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/c6af4f86-7276-4b79-816b-316e5e329c92)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/f29c217d-1494-4e37-a202-088878c52984)
+
+
 As soon as the job ad is defined, HR employees check whether there are suitable internal candidates. This check is based on a vector similarity search in Weviate, where it compares document embeddings of the job ad with embeddings of employees' biographies.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3b11c83e-e162-41a3-b4b8-1be38354630c)
+
+
 If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position, if there are no interested employees, the process goes on to advertise the position job ad on social media.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6818699e-f70e-4a27-b3b6-f5a31f81bf95)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/1d04c35b-f0e3-4af7-ab0c-e5fc2ae37f7b)
+
 If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via the node worker app and the process is waiting for applicants.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8d879d45-2be8-4e68-89c6-0c3e0d69dddc)
-#### Mastodon API
+
+## Mastodon API
 
 We simulate posting the job ad to Mastodon social media network (free, open-source alternative to Twitter). This task is fully automated through a poller that connects to Camunda and waits for new tasks in the topic ```publish_social_media```. As soon as a new message (respectively: external task) is published on this topic, the automation grabs and locks the tasks, posts the tweet text against the Mastodon REST API and completes the external tasks (so that the token moves to the next stage of accepting candidate applications).
 
@@ -69,39 +79,63 @@ The implementation is in [./app/automation/entrypoint.js](https://github.com/Dig
 
 The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@digisailors](https://mstdn.social/@digisailors)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
+
+
 Each application is a separate process.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d387d1-02cd-4600-9f00-e3c384864ee6)
+
+
 And each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/eca2c070-30aa-42f1-92cd-cfae131e99a4)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/b3a7cbb1-fc14-43f7-a51c-72cffdcf6158)
-The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat)
+
+
+The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat). The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
+
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7a17f15c-eab3-41ca-aa12-c81e0026b380)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8b346035-d15f-428e-b7ea-8a9b1e2b0b76)
+
+
 The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/e1f7e227-de5f-4005-8c06-58eeba64a867)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c6ea778-9dbf-4c89-8008-c983b8c59be7)
+
+
 Here are a few pre-screening questions that we can use for the pre-check:
 
-Can you confirm your eligibility to work in [country/region]?
-Are you comfortable with the salary range provided in the job description?
-Are you available to work the required hours/schedule for this position?
-Are you willing to undergo a background check and/or drug test if required?
-Do you have any upcoming commitments or planned absences that may impact your ability to start working within the next [timeframe]?
+* Can you confirm your eligibility to work in [country/region]?
+* Are you comfortable with the salary range provided in the job description?
+* Are you available to work the required hours/schedule for this position?
+* Are you willing to undergo a background check and/or drug test if required?
+* Do you have any upcoming commitments or planned absences that may impact your ability to start working within the next [timeframe]?
+
+
 These questions can help the company gather essential information about each applicant's qualifications and compatibility with the job requirements. It can also help to narrow down the candidate pool before conducting in-depth interviews.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6f31eb3b-8d47-457a-9a78-27bf3cb8e37a)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/15f382ad-6738-43aa-a194-9289864b27de)
+
+
 If a candidate passed the first screening he/she gets a notification per mail that he/she can have a second interview. Within the mail there is a link where the candidate can book a time slot. 
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8bef2480-583c-4e33-8931-cc1d2c2a4bfd)
+
+
 The booking overview is linked with the calender of the Hiring Manager so that the candidates see only time slots which fit for the Hiring Manager and only see available slots. 
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/0a1c7376-bebb-4f40-98a0-486207441a11) 
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/98edfb6d-7092-4291-b409-e4fdeccae456)
+
+
 If a candidate booked a time slot the Hiring Manager gets an automatical notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/3ebc95e8-8d83-467a-8807-752c1a7a7059)
+
+
 The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally he also decides if the candidate will be rejected or shortlisted.
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/cd719f66-aac1-4bc6-99b8-1287be43ec7c)
-### API Interfaces
 
-#### Camunda REST Engine
+
+
+# API Interfaces
+
+## Camunda REST Engine
 
 The Camunda REST Engine API is used to create a new process instance and handle external tasks (fetch external task for process instance, lock and mark as completed).
 
