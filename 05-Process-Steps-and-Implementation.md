@@ -93,19 +93,19 @@ The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@d
 
 
 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
-
-
-
 
 ***
 ***
 ***
 
 
+# Application Process for Applicants
 
 
 Each application is a separate process.
+
+![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/6cbe83bd-a4c4-40f3-ad2c-2f727f21eb49)
+
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d387d1-02cd-4600-9f00-e3c384864ee6)
 
 
