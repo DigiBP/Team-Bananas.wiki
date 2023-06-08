@@ -7,9 +7,9 @@ There are two processes:
 
 We have color-coded our process models:
 
-* <green{color:Green;}> means a task with human involvement (typically the human needs to perform a task via the web app UI, such as filling in a form, or clicking a button to choose between two or more options)
-* ``blue`` means a task that is fully automated through Robotic Process Automation (RPY, typically via a service worker)
-* ``red`` is used for error handling of business errors, i.e., non-technical errors that happen in the process
+* `green` means a task with human involvement (typically the human needs to perform a task via the web app UI, such as filling in a form, or clicking a button to choose between two or more options)
+* `blue` means a task that is fully automated through Robotic Process Automation (RPY, typically via a service worker)
+* `red` is used for error handling of business errors, i.e., non-technical errors that happen in the process
 
 # Process 1: Employee Recruitment
 
