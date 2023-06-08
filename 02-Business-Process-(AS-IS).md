@@ -41,3 +41,7 @@ The AS-IS process has been reviewed and the following issues found should be tac
 1. There are many process steps that require human involvement (from HR employees or hiring managers).
 1. Some tasks like screening CVs to extract basic information (such as years of work experience or degree of education) are standard tasks that can be automated.
 1. There is little support for the hiring manager from HR and from the process execution, i.e., the hiring manager has to enter everything manually into a Word file for HR to process.
+
+***
+
+**Next Chapter:** [03 Business Process (TO BE)](https://github.com/DigiBP/Team-Bananas/wiki/03-Business-Process-(TO-BE))
