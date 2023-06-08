@@ -8,6 +8,7 @@ We created a [a few fictive profiles](https://github.com/DigiBP/Team-Bananas/raw
 
 **Next Chapter:** [02 Business Process (AS IS)](https://github.com/DigiBP/Team-Bananas/wiki/02-Business-Process-(AS-IS))
 
+***
 
 
 
