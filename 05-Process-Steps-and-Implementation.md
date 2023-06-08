@@ -70,7 +70,7 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 
 
 
-# Internal Candidate Check
+# Identify potential internal candidates
 
 As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff checks whether there are suitable internal candidates. This check is based on a vector similarity search performed in Weaviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies.
 
@@ -79,7 +79,7 @@ As soon as the job ad is defined, the HR Staff member takes over the process ins
 </a>
 
 
-## Has Internal Candidates
+## Has Internal Candidates (Clarify interest of internal candidates)
 
 If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position.
 
@@ -97,7 +97,7 @@ If there are no internal candidates that match with the position, the HR Staff c
 
 
 
-# Posting The Job Ad
+# Advertise position on social media 
 
 If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via a Node worker app that implements the Camunda Client for Javascript.
 
