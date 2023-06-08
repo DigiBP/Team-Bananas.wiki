@@ -7,12 +7,16 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
 
 ***
 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c4896f7-0494-4b04-a65f-3de4070b6252)
-
 A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
 The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
+
 A business key is created for each position using the current year, month, and the slug of the position title
+
+![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c4896f7-0494-4b04-a65f-3de4070b6252)
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7eb7aa7e-b318-40f4-b8bf-31b3ee63fa4e)
+
+***
+
 Once the process instance is created the process starts, i.e., the token is moved to the first task generate_job_ad
 The first task generate_job_ad is waiting for message via topic brokerage
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7ea63900-c937-4d21-9ef7-329ee41bed47)
