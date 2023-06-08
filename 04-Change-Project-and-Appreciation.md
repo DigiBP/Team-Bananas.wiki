@@ -37,3 +37,9 @@ The service architecture depicts the software system used in the digitalization 
 # Out of Scope
 
 - **Video interview**: we did not intergate Zoom or Teams. Instead, we only show a form for HR and Hiring Manager to leave the interview feedback (but do not automate the integration with video call tools, i.e., we assume that the interview could be done physically, on the phone, or via a video conferencing tool). Thus the form option is the most flexible implementation. 
+
+***
+
+**Next Chapter:** [05 Process Steps and Implementation](https://github.com/DigiBP/Team-Bananas/wiki/05-Process-Steps-and-Implementation)
+
+***
