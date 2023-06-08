@@ -3,7 +3,7 @@
 There are two processes:
 
 1. **Employee Recruitment**. Deployed in Camunda as ```employee_recruitment_to_be```. This is the main process. Each new job vacancy will correspond to one main process instance.
-1. **Application screening and shortlist definition**. Deployed in Camunda as ```employee_recruitment_applicants_process ```. This is the subordinate process that is instantiated for each applicant. It is connected to main process instances via the data model, i.e., a process variable ```positionInstanceId``` saved on the applicant's process instance. Each applicant for a position will correspond to one application process instance. The application process instance contains a link via this process variable to the main process instance (so that we can know which applicant is for which position / vacancy).
+1. **Application screening and shortlist definition**. Deployed in Camunda as ```employee_recruitment_applicants_process ```. This is the subordinate process that is instantiated for each applicant. It is connected to main process instances via the data model, i.e., a process variable ```positionInstanceId``` saved on the applicant's process instance. Each applicant for a position will correspond to one application process instance. The application process instance contains a link via this process variable to the main process instance (so that we can know which applicant is for which position/vacancy).
 
 We have color-coded our process models:
 
@@ -13,21 +13,21 @@ We have color-coded our process models:
 
 # Process 1: Employee Recruitment
 
-The process is initiated by the hiring manager, who requests a recruitment and clarifies the requirements for position (job title, line manager, office).
+The process is initiated by the Hiring Manager, who requests recruitment and clarifies the requirements for the position (job title, line manager, office).
 
 Then the following process steps are initialized:
 
-- **Generate job ad**: The job ad is generated via OpenAI in the app. Once the manager confirmed the job ad, the external task is completed and jobAd variable saved to the process instance.
+- **Generate job ad**: The job ad is generated via OpenAI in the app. Once the manager confirmed the job ad, the external task is completed, and the job ad variable is saved to the process instance.
 
-- **Identify potential internal candidates**: The HR Staff confirms in the web app if there are suitable internal candidates or not based on the vector similarty search in Weviate. The vector serach compares document embeddings of the job ad with embeddings of the employee's biographies. If there are suitable internal candidates, the HR staff will get in contact with them, if there are no internal candidates the job ad will be published externally in the next step.
+- **Identify potential internal candidates**: The HR Staff confirms in the web app if there are suitable internal candidates or not based on the vector similarity search in Weviate. The vector search compares document embeddings of the job ad with embeddings of the employee's biographies. If there are suitable internal candidates, the HR staff will get in contact with them, if there are no internal candidates the job ad will be published externally in the next step.
 
-- **Clarify interest of internal candidate**: This a user task: HR staff would reach out to the employee to clarify if they would like to be considered for the new position. If yes the process is proceeded with an interview with this potential internal candidate. If not the position is advertised external as there would be no internal candidate.
+- **Clarify interest of internal candidate**: This a user task: HR staff would reach out to the employee to clarify if they would like to be considered for the new position. If yes the process is proceeded with an interview with this potential internal candidate. If not the position is advertised externally as there would be no internal candidate.
 
-- **Advertise position on social media**: In the next step the job ad is posted on social media, to get potential candidates attention. We simulate the posting by pushing to Mastodon social media (a kind of open source Twitter). Realized via automated polling for "post_social_media" task via the node worker app in ./app/automation/entrypoint.js
+- **Advertise position on social media**: In the next step the job ad is posted on social media, to get potential candidates' attention. We simulate the posting by pushing to Mastodon social media (a kind of open-source Twitter). Realized via automated polling for "post_social_media" task via the node worker app in ./app/automation/entrypoint.js
 
-- **Wait for Applications (and close)**: This process task waits to receive the message "bananas_enough_applications". The message is issued when the HR staf clicks the button "Enough applications received" in the web app UI for a recruitment, i.e., the HR staff manually controls the timing to close the position for applications. This activity is connected with our second process, where the different candidate dossiers are screened and a short list will be defined. The process is as long open as the predefined limit of candidates on the shortlist is not achieved or if the HR staff ends the process manually. 
+- **Wait for Applications (and close)**: This process task waits to receive the message "bananas_enough_applications". The message is issued when the HR staff clicks the button "Enough applications received" in the web app UI for recruitment, i.e., the HR staff manually controls the timing to close the position for applications. This activity is connected with our second process, where the different candidate dossiers are screened and a shortlist will be defined. The process is as long open as the predefined limit of candidates on the shortlist is not achieved or if the HR staff ends the process manually. 
 
-- **Confirm shortlist candidates**: Process waits to receive the message "bananas_personal_interviews_done". The message is issued when the HR staf clicks the button "Interview process completed" in the web app UI for a recruitment. The HR staff will fill in the results from the interviews in our second process in a database so that the Hiring Manager can decide in the net step the final order of the shortlist candidates.
+- **Confirm shortlist candidates**: Process waits to receive the message "bananas_personal_interviews_done". The message is issued when the HR staff clicks the button "Interview process completed" in the web app UI for recruitment. The HR staff will fill in the results from the interviews in our second process in a database so that the Hiring Manager can decide in the next step the final order of the shortlisted candidates.
 
 - **Finalize shortlist preference order**: The next step of the process is partly automated within the workflow, where the Hiring Manager has the possibility to change the final order of the shortlist candidates manually. As a basis, he will get automatically a proposed order based on our DRD. 
 
