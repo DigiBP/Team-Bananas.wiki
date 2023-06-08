@@ -23,11 +23,11 @@ A business key is created for each position using the current year, month, and t
 Once the process instance is created the process starts, i.e., the token is moved to the first task ```generate_job_ad```.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/01_manager_start_process.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/01_manager_start_process.png)
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/01_manager_start_process.png">
 </a>
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/02_manager_add_position_details.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/02_manager_add_position_details.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/02_manager_add_position_details.png">
 </a>
 
 
@@ -38,11 +38,11 @@ The first task after the process started is ```generate_job_ad```. It is impleme
 The Hiring Manager continues in the HR Buddy App by entering key skills for the position, which are fed into a pre-engineered prompt for the OpenAI GPT-4 API. The GPT-4 is used to auto-generate a job ad text in proper HTML formatting.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/03_manager_add_instructions_for_job_ad.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/03_manager_add_instructions_for_job_ad.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/03_manager_add_instructions_for_job_ad.png">
 </a>
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/04_openAI_prompt_for_job_ad.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/04_openAI_prompt_for_job_ad.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/04_openAI_prompt_for_job_ad.png">
 </a>
 
 The OpenAI API is used to generate the job ad text automatically. The implementation of the OpenAI API is in [./app/frontend/server-middleware/ai/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/ai/api.js). We use the GPT-4 model via OpenAI's ```createChatCompletion``` endpoint, which is included in the OpenAI JavaScript client.
@@ -61,11 +61,11 @@ The pre-engineered prompt is the following and is filled with the process variab
 The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task job_ad for a given process instance from the Camunda REST API, lock the external task, and mark it as completed.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/05_manager_confirm_job_ad.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/05_manager_confirm_job_ad.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/05_manager_confirm_job_ad.png">
 </a>
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/06_manager_is_done.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/06_manager_is_done.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/06_manager_is_done.png">
 </a>
 
 
@@ -75,7 +75,7 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff checks whether there are suitable internal candidates. This check is based on a vector similarity search performed in Weaviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
 </a>
 
 
@@ -84,7 +84,7 @@ As soon as the job ad is defined, the HR Staff member takes over the process ins
 If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png">
 </a>
 
 ## Has No Suitable Internal Candidates
@@ -92,7 +92,7 @@ If potential internal candidates are available: the user task will be started by
 If there are no internal candidates that match with the position, the HR Staff confirms that the process can go into the next stage, which is to advertise the job ad on the Internet. As we do not have paid accounts with platforms such as Jobs.ch or LinkedIn, we post a tweet on the social media Mastodon using its API as a proof-of-concept of the automation potential of this step.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08a_hr_staff_confirm_no_internal_candidates.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08a_hr_staff_confirm_no_internal_candidates.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08a_hr_staff_confirm_no_internal_candidates.png">
 </a>
 
 
@@ -104,11 +104,11 @@ If there are no potential candidates available: the position job ad is published
 From that moment on the main process instance will be waiting for applicants. It is realized as a message receiving task: the HR Staff can click a button in the UI to close the process for new applications, which will post the message ```bananas_enough_applications```to the process instance. When this message is received, the token will move to the next task.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/09_worker_bot_picks_up_task_to_post_job_ad.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/09_worker_bot_picks_up_task_to_post_job_ad.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/09_worker_bot_picks_up_task_to_post_job_ad.png">
 </a>
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/10_automated_job_ad_post_on_mastodon.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/10_automated_job_ad_post_on_mastodon.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/10_automated_job_ad_post_on_mastodon.png">
 </a>
 
 ## Mastodon API
@@ -128,23 +128,23 @@ The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@d
 The potential applicants can browse job ads from the Digisailors aiHR Buddy website. The detail page of a job add includes an "Apply" button.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/11_applicant_position_listing.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/11_applicant_position_listing.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/11_applicant_position_listing.png">
 </a>
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/12_applicant_single_position_with_apply_button.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/12_applicant_single_position_with_apply_button.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/12_applicant_single_position_with_apply_button.png">
 </a>
 
 The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key and the position's process instance ID from Camdunda (this is required to later identify which position an applicant actually applied for).
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png">
 </a>
 
 The applicant can fill out the Google Form and submit it.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/14_applicant_fills_in_form_to_apply.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/14_applicant_fills_in_form_to_apply.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/14_applicant_fills_in_form_to_apply.png">
 </a>
 
 
@@ -156,15 +156,15 @@ Whenever an applicant fills in the Google Forms and submits it, it will be saved
 * The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15a_google_form_with_scoring_and_category_decision_A_B_C.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15a_google_form_with_scoring_and_category_decision_A_B_C.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15a_google_form_with_scoring_and_category_decision_A_B_C.png">
 </a>
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15b_google_sheet_scoring_formula.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15b_google_sheet_scoring_formula.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15b_google_sheet_scoring_formula.png">
 </a>
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/16_time_make_scenario_pick_up_form_entry_to_start_applicant_process.png">
-   ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/16_time_make_scenario_pick_up_form_entry_to_start_applicant_process.png)
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/16_time_make_scenario_pick_up_form_entry_to_start_applicant_process.png">
 </a>
 
 
@@ -181,8 +181,8 @@ Whenever an applicant fills in the Google Forms and submits it, it will be saved
 
 
 The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 
@@ -201,28 +201,28 @@ Here are a few pre-screening questions that we can use for the pre-check:
 
 
 These questions can help the company gather essential information about each applicant's qualifications and compatibility with the job requirements. It can also help to narrow down the candidate pool before conducting in-depth interviews.
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 If a candidate passed the first screening he/she gets a notification per mail that he/she can have a second interview. Within the mail there is a link where the candidate can book a time slot. 
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 The booking overview is linked with the calender of the Hiring Manager so that the candidates see only time slots which fit for the Hiring Manager and only see available slots. 
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx) 
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx) 
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 If a candidate booked a time slot the Hiring Manager gets an automatical notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
 
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 
 The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally he also decides if the candidate will be rejected or shortlisted.
 
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 
