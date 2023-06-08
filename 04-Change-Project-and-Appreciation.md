@@ -27,15 +27,13 @@ The service architecture depicts the software system used in the digitalization 
     - A candidates are on the interview and shortlist track.
     - B candidates are on the waitlist and can be upgraded to A or downgraded to C anytime.
     - C candidates are automatically rejected. 
+- **Automation V:** The rejection of candidates is fully automated. Whenever a applicant is downgraded to category C, it triggers sending a rejection email via external subtask that is handled via external Camunda Client.
+- **iSaaS:** Candidates can browse the job ads on the aiHR Buddy web app. To apply, they can fill in a Google Form with their details. The Google Form submission triggers the scoring and A-B-C grading in the Google Sheet. The Google Sheet is connected with a MAKE Integromat scenario. Each new row in the Google Sheet will trigger the scenario. The scenario triggers a new applicant process instance in Camunda. 
+- **Self-service:** scheduling integration for applicants to select a suitable time window for an interview
 - **Error Handling Scenario:** the error handling relates to a business error (not a technical error such as a bug). The process-related errors that can happen is that no candidate is left that could accept the job offer. We have implemented an error handling using embedded subprocess for the job offering steps that include decision gateways that can lead to an error end event. On thee boundaries of the subprocess we listen for these events and react accordingly:
     - Candidate declined job offer --> take next candidate from shortlist to offer job to
     - No candidate left on the shortlist --> complete the process via the "Recruitment cancelled" end event
 
-- Candidates can browse the job ads on the "HR Buddy" web app
-- Upon clicking on "Apply" in the web app, the candidates are taken to a pre-filled Google Form where they can enter their details
-- **iSaaS:** the Google Form submission triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheet and later Make.com (Integromat)
-- **Self-service:** scheduling integration for applicants to select a suitable time window for an interview
-- **iSaaS:** MAKE.com (Integromat) possibly for starting process instances via a Google Form and posting the job ad to Mastodon
-- **Automation:** automate the rejection of candidates: after 14 days in the pipeline without anyone taking action, the candidates are rejected
-- Video interview: we only do a form for HR to leave the interview feedback (but do not automate the integration with video call tools)
-- If another error scenario is required: we can simulate "error" handling for the case the final candidate rejects the employment offer and the process instance is left without candidates 
+# Out of Scope
+
+- **Video interview**: we did not intergate Zoom or Teams. Instead, we only show a form for HR and Hiring Manager to leave the interview feedback (but do not automate the integration with video call tools, i.e., we assume that the interview could be done physically, on the phone, or via a video conferencing tool). Thus the form option is the most flexible implementation. 
