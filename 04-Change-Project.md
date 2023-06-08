@@ -18,14 +18,16 @@ The service architecture depicts the software system used in the digitalization 
 
 # Scope of the Process Improvements and Digitization
 
-- A small web app with the name "HR Buddy" is used by hiring managers to start a new process instance via filling in a form
+- We created a user-centric interface to the process: a small web app with the name "aiHR Buddy" is used by hiring managers, HR staff and applicants alike to interact with the process.
   - hiring manager enters job title, office, and department
   - hiring manager adds a few required skills
-  - **Automation:** based on the position title and skills, a job ad is automatically generated using OpenAI API ("ChatGPT")
-  - the hiring manager can adjust the job ad if needed before confirming
-- **Automation:** automate the internal candidate screening using neural search (i.e., vector representation of the job ad matched against vector representations of the employees)
-- **Automation:** automate the job posting: we simulate publishing the job ad by posting the job ad via API to a Mastodon account
-- **Error Handling Scenario:** job can not be posted on Mastodon, a human needs to intervene to post it manually otherwise there will be no candidates for the vacancy
+-  **Automation I:** based on the position title and a few skills that the hiring manager is asked to fill in, a job ad is fully automatically generated using OpenAI API GPT-4 model. The generated job ad is fully formatted in proper HTML.
+- **Hybrid Intelligence**: the hiring manager can adjust the job ad if needed before confirming. Using a few skills the hiring manager can easily steer the direction of the AI to generate more succint job ads.
+- **Automation II:** automate the internal candidate screening using neural search (i.e., vector representation of the job ad matched against vector representations of the employees)
+- **Automation III:** automate the job posting: we simulate publishing the job ad by posting the job ad via API to a Mastodon account
+- **Automation IV:** using a decision logic that was modelled as decision table, we created a corresponding formula in Google Sheets. 
+- **Error Handling Scenario:** the error handling relates to a business error (not a technical error such as a bug). The process-related errors that can happen is that no candidate is left that could accept the job offer. We have implemented an error handling using embedded subprocess for the job offering steps that include decision gateways that can lead to an error end event. On thee boundaries of the subprocess we listen for these events and react accordingly: candidate declined job offer --> take next candidate from shortlist to offer job to. No candidate left on shortlist: complete the process as "Recruitment cancelled" end event.
+
 - Candidates can browse the job ads on the "HR Buddy" web app
 - Upon clicking on "Apply" in the web app, the candidates are taken to a pre-filled Google Form where they can enter their details
 - **iSaaS:** the Google Form submission triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheet and later Make.com (Integromat)
