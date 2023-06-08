@@ -1,8 +1,15 @@
+# Processes Overview
+
 There are two processes:
 
 1. **Employee Recruitment**. Deployed in Camunda as ```employee_recruitment_to_be```. This is the main process. Each new job vacancy will correspond to one main process instance.
 1. **Application screening and shortlist definition**. Deployed in Camunda as ```employee_recruitment_applicants_process ```. This is the subordinate process that is instantiated for each applicant. It is connected to main process instances via the data model, i.e., a process variable ```positionInstanceId``` saved on the applicant's process instance. Each applicant for a position will correspond to one application process instance. The application process instance contains a link via this process variable to the main process instance (so that we can know which applicant is for which position / vacancy).
 
+We have color-coded our process models:
+
+* `green` means a task with human involvement
+* `blue` means a task that is fully automated through Robotic Process Automation (RPY, typically via a service worker)
+* `red` is used for error handling of business errors, i.e., non-technical errors that happen in the process
 
 # Process 1: Employee Recruitment
 
