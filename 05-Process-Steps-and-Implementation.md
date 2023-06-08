@@ -105,50 +105,58 @@ The Mastodon accounts with the tweets is to be found on [https://mstdn.social/@d
 
 
 
-
-
-***
-***
-***
-
-
 # Application Process for Applicants
 
+## Position Listing and Google Forms to Apply
 
 The potential applicants can browse job ads from the Digisailors aiHR Buddy website. The detail page of a job add includes an "Apply" button.
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/11_applicant_position_listing.png)
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/12_applicant_single_position_with_apply_button.png)
 
-The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key and the position's process instance ID from Camdunda (this is required to later identify which position an applicant actually applied for). The applicant can fill out the Google Form and submit it.
+The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key and the position's process instance ID from Camdunda (this is required to later identify which position an applicant actually applied for).
 
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png)
 
+The applicant can fill out the Google Form and submit it.
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/14_applicant_fills_in_form_to_apply.png)
+
+
+## Google Sheet and MAKE Scenario
+
+
+Whenever an applicant fills in the Google Forms and submits it, it will be saved as a new row in a Google Sheets. The Google Sheets additionally contains a formula that scores the applicant according to the decision logic table of the process model. The Google Sheets is connected to MAKE.com via Integromat, which triggers a MAKE Scenario that starts a new process instance in Camunda for each applicant. The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15a_google_form_with_scoring_and_category_decision_A_B_C.png)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15b_google_sheet_scoring_formula.png)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/16_time_make_scenario_pick_up_form_entry_to_start_applicant_process.png)
 
 
 
-Each application is a separate process.
 
 
 
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+
+***
+***
+***
 
 
-And each applicant can see and apply for vacancies inside the Digisailor HR Buddy App on the "For Applicants" session when they fill out a Google Forms application.
-
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
-The Google Forms triggers an event-based, multi-instance expanded subtask for each applicant via Google Sheets and later in the integration with Make.com (Integromat). The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
-
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
-![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+# HR Staff Evaluates Applications
 
 
 The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 ![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+
+
+
+
+
+
 
 
 Here are a few pre-screening questions that we can use for the pre-check:
