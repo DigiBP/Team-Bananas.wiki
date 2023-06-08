@@ -1,11 +1,19 @@
+# Implementation Overview 
+
 The process model is deployed on the Camunda Platform. The **Digisailor aiHR Buddy** is a self-service web platform as a user-centric interface to the process and can be accessed by the Hiring Manager, the HR Staff members, and Applicants alike:
 
 * The app is accessed via https://digisailors.ch/
 * The Hiring Manager and HR Staff need to login (Password: ```secret```)
 * Communication between process participants is done over email.
 * An email server is simulated and catches all messages in a web-based interface: [https://mail.digisailors.ch/](https://mail.digisailors.ch/) 
+* There are two processes:
+** The main process is called ```employee_recruitment_to_be``` and encapsulates the process from hiring manager wishing to fill a new position, until the contract is sent to the candidate that is accepted.
+** A subprocess ```employee_recruitment_applicants_process``` is started for each applicant that applies for a position.
+** The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
 
 ***
+
+# Creating New Process Instance
 
 A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
 The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
