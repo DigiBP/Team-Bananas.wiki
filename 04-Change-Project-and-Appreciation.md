@@ -31,8 +31,8 @@ The service architecture depicts the software system used in the digitalization 
 - **iSaaS:** Candidates can browse the job ads on the aiHR Buddy web app. To apply, they can fill in a Google Form with their details. The Google Form submission triggers the scoring and A-B-C grading in the Google Sheet. The Google Sheet is connected with a MAKE Integromat scenario. Each new row in the Google Sheet will trigger the scenario. The scenario triggers a new applicant process instance in Camunda. 
 - **Self-service:** scheduling integration for applicants to select a suitable time window for an interview
 - **Error Handling Scenario:** the error handling relates to a business error (not a technical error such as a bug). The process-related errors that can happen is that no candidate is left that could accept the job offer. We have implemented an error handling using embedded subprocess for the job offering steps that include decision gateways that can lead to an error end event. On thee boundaries of the subprocess we listen for these events and react accordingly:
-    - Candidate declined job offer --> take next candidate from shortlist to offer job to
-    - No candidate left on the shortlist --> complete the process via the "Recruitment cancelled" end event
+    - Candidate declined job offer → take next candidate from shortlist to offer job to
+    - No candidate left on the shortlist → complete the process via the "Recruitment cancelled" end event
 
 # Out of Scope
 
