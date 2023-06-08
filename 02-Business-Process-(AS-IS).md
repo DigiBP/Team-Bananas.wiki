@@ -9,9 +9,9 @@ To achieve success, a service-oriented company like Digisailors must showcase hi
 
 The process has 3 participants: the hiring manager, HR staff, and applicants.
 
-* **Hiring Manager**: person who triggers the process with the need for increased staffing by requesting a recruitment process. The hiring manager starts the process instance by requesting the recruitment, edits and confirms the job ad description, participates in the second interview rounds, and makes the final hiring decisions.
-* **HR Staff**: person acting as the process owner receiving requests for recruitments and processes the job vacancy through administrative stages (job posting, applicant screening, scheduling interviews, etc.).
-* **Applicants**: outside party that seeks for a new position, sends their application for job vacancies, participates in interviews and may receive a job offer towards the end of the process to start the new position.
+* **Hiring Manager**: the person who triggers the process with the need for increased staffing by requesting a recruitment process. The hiring manager starts the process instance by requesting the recruitment, edits and confirms the job ad description, participates in the second interview rounds and makes the final hiring decisions.
+* **HR Staff**: the person acting as the process owner that receives requests for recruitment and processes the job vacancy through administrative stages (job posting, applicant screening, scheduling interviews, etc.).
+* **Applicants**: an outside party that seeks for a new position, sends their application for job vacancies, participates in interviews, and may receive a job offer towards the end of the process to start the new position.
 
 # Process Description and Model
 
@@ -33,7 +33,7 @@ Throughout the entire process, HR employees aim to attract, evaluate, and hire t
 <img src="https://github.com/DigiBP/Team-Bananas/blob/main/docs/Employee%20recruitment_asis.png" style="width:100%; height:auto;" />
 </a>
 
-# Problems in Current Process
+# Problems in the Current Process
 
 The AS-IS process has been reviewed and the following issues found should be tackled in the digitalization project:
 
