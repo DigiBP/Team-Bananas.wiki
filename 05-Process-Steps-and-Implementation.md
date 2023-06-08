@@ -18,26 +18,22 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
 A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
 The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
 
-A business key is created for each position using the current year, month, and the slug of the position title
-
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c4896f7-0494-4b04-a65f-3de4070b6252)
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7eb7aa7e-b318-40f4-b8bf-31b3ee63fa4e)
+A business key is created for each position using the current year, month, and the slug of the position title. An example business key is ```20230501/ZRH/HOT``` for a position as Head of Technology that was advertised on 1 May 2023 for the Zurich office.
 
 Once the process instance is created the process starts, i.e., the token is moved to the first task ```generate_job_ad```.
 
-The first task ```generate_job_ad``` is waiting for message via topic brokerage (i.e., it is implemented as an external service task that is locked and completed via Camunda Client once it was executed).
- 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/7ea63900-c937-4d21-9ef7-329ee41bed47)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/01_manager_start_process.png)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/02_manager_add_position_details.png)
 
 
 # Generating Job Ad with Generative AI (GPT-4)
 
+The first task after the process started is ```generate_job_ad```. It is implemented as an external service task that is locked and completed via Camunda Client once it was executed in the user interface by the hiring manager.
+
 The Hiring Manager continues in the HR Buddy App by entering key skills for the position, which are fed into a pre-engineered prompt for the OpenAI GPT-4 API. The GPT-4 is used to auto-generate a job ad text in proper HTML formatting.
- 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/d9d02872-c4b9-4b41-99ec-f7e10c61cdb1)
 
-
-## Prompt Engineering to Create Job As
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/03_manager_add_instructions_for_job_ad.png)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/04_openAI_prompt_for_job_ad.png)
 
 The OpenAI API is used to generate the job ad text automatically. The implementation of the OpenAI API is in [./app/frontend/server-middleware/ai/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/ai/api.js). We use the GPT-4 model via OpenAI's ```createChatCompletion``` endpoint, which is included in the OpenAI JavaScript client.
 
@@ -52,11 +48,16 @@ The pre-engineered prompt is the following and is filled with the process variab
                  'The applicants should apply online via "HR Buddy" on https://digisailors.ch/:'
 ```
 
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/4d10e83c-6424-4243-8b61-a5c1652db1ab)
-
-
 The Hiring Manager can edit the generated job ad until satisfied. When confirming the job ad, this will fetch the external service task job_ad for a given process instance from the Camunda REST API, lock the external task, and mark it as completed.
-![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/c6af4f86-7276-4b79-816b-316e5e329c92)
+
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/05_manager_confirm_job_ad.png)
+![image](https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/06_manager_is_done.png)
+
+
+***
+
+
+
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/f29c217d-1494-4e37-a202-088878c52984)
 
 
