@@ -80,4 +80,8 @@ Our 3 longlist categories:
 
 - **Reject application or Shortlisted**: The process ends with the decision for each remaining application process instance, if the candidate is shortlisted or gets an automated rejection letter. After the process is finished we return to the main employee recruitment process where the shortlisted candidates are confirmed and the final candidate is selected.
 
+***
 
+**Next Chapter:** [04 Change Project and Appreciation](https://github.com/DigiBP/Team-Bananas/wiki/04-Change-Project-and-Appreciation)
+
+***
