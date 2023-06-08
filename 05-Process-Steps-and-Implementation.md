@@ -181,14 +181,19 @@ Whenever an applicant fills in the Google Forms and submits it, it will be saved
 
 
 The HR staff can also manually control the timing to close the position for applications and will define a shortlist of candidates in the web app also manually.
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/17a_hr_staff_upgrade_waitlist_candidate_category_B_to_A.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/17a_hr_staff_upgrade_waitlist_candidate_category_B_to_A.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/17b_hr_staff_candidate_category_A_hold_interview.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/17b_hr_staff_candidate_category_A_hold_interview.png">
+</a>
 
 
 
 
-
-
+# TODO - REWORK, CONSIDER CONTENT OF SCREENSHOTS AND DOCUMENTATIONS ADDED ON THE CAMUNDA MODEL!!
 
 
 Here are a few pre-screening questions that we can use for the pre-check:
@@ -201,28 +206,80 @@ Here are a few pre-screening questions that we can use for the pre-check:
 
 
 These questions can help the company gather essential information about each applicant's qualifications and compatibility with the job requirements. It can also help to narrow down the candidate pool before conducting in-depth interviews.
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
-
 
 If a candidate passed the first screening he/she gets a notification per mail that he/she can have a second interview. Within the mail there is a link where the candidate can book a time slot. 
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+
+The booking overview is linked with the calendar of the Hiring Manager so that the candidates see only time slots which fit for the Hiring Manager and only see available slots. 
+
+If a candidate booked a time slot the Hiring Manager gets an automatic notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
+
+The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally, he also decides if the candidate will be rejected or shortlisted.
 
 
-The booking overview is linked with the calender of the Hiring Manager so that the candidates see only time slots which fit for the Hiring Manager and only see available slots. 
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx) 
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/18_hr_staff_conduct_screening_interview.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/18_hr_staff_conduct_screening_interview.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19a_worker_bot_picks_up_task_to_send_email_to_applicant.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19a_worker_bot_picks_up_task_to_send_email_to_applicant.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19b_applicant_informed_by_email_to_book_interview_slot.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/19b_applicant_informed_by_email_to_book_interview_slot.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/20_applicant_screen_to_book_slot_or_withdraw.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/20_applicant_screen_to_book_slot_or_withdraw.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21a_worker_bot_picks_up_task_to_send_email_to_manager.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21a_worker_bot_picks_up_task_to_send_email_to_manager.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21b_manager_informed_by_email_of_interview_slot.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/21b_manager_informed_by_email_of_interview_slot.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/22_manager_conducts_second_interview.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/22_manager_conducts_second_interview.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/23_hr_staff_confirms_shortlisted_candidates.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/23_hr_staff_confirms_shortlisted_candidates.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/24_email_to_manager_asking_to_confirm_shortlist_order.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/24_email_to_manager_asking_to_confirm_shortlist_order.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/25_manager_confirms_shortlist_order.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/25_manager_confirms_shortlist_order.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26a_worker_bot_sends_email_with_job_offer.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26a_worker_bot_sends_email_with_job_offer.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26b_candidate_receives_job_offer_email.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/26b_candidate_receives_job_offer_email.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27a_applicant_screen_to_accept_job_offer.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27a_applicant_screen_to_accept_job_offer.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27b_applicant_screen_to_reject_job_offer.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27b_applicant_screen_to_reject_job_offer.png">
+</a>
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
+    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
+</a>
 
 
-If a candidate booked a time slot the Hiring Manager gets an automatical notification via mail with the information, which candidate booked which time slot. So the Hiring Manager can plan and prepare the second interview.
-
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 
-The manager got then the possibility to fill in his interview notes about the candidate directly in the tool. Finally he also decides if the candidate will be rejected or shortlisted.
-
-<img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/xxx)
 
 
 
