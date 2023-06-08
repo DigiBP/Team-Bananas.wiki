@@ -13,7 +13,9 @@ The process model is deployed on the Camunda Platform. The **Digisailor aiHR Bud
 
 
 
-# Creating a New Employee Recruitment Process Instance
+# Employee Recruitment Process
+
+## Creating a New Process Instance
 
 A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
 The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
