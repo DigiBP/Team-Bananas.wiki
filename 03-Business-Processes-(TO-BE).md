@@ -42,7 +42,7 @@ Then the following process steps are initialized:
 
 Overall, several process steps in this HR recruitment process are automated and complemented with innovative technology with the aim to save time and effort for recruiters. Furthermore, the to-be process ensures that the hiring process is fair, consistent, and objective. By automating the evaluation of an application, unconscious biases can be eliminated. Providing these services in a digital way also provides a positive experience and a fast application journey for the applicants. All these factors can help to improve the company's reputation and attract top talents in the future while saving costs internally and making the process more efficient. 
 
-# Process 2: Application screening
+# Process 2: Application Screening
 
 Review received applications to assess completeness, eligibility, and alignment with job requirements, using predetermined criteria. Identify candidates who meet the initial screening criteria. Create a shortlist of the most qualified candidates based on the application screening. Collaborate with stakeholders to evaluate candidates and select a limited number for further consideration in the hiring process.
 
