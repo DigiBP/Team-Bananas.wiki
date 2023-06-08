@@ -1,8 +1,14 @@
-The process model is deployed on the Camunda Platform
-The Digisailor HR Buddy is a self-service web platform for the Hiring Manager, HR Staff, and Applicants:
-The app is accessed via https://digisailors.ch/
-Hiring Manager and HR Staff need to login (Password: secret)
+The process model is deployed on the Camunda Platform. The **Digisailor aiHR Buddy** is a self-service web platform for the Hiring Manager, HR Staff members, and Applicants:
+
+* The app is accessed via https://digisailors.ch/
+* The Hiring Manager and HR Staff need to login (Password: ```secret```)
+* Communication between process participants is done over email.
+* An email server is simulated and catches all messages in a web-based interface: [https://mail.digisailors.ch/](https://mail.digisailors.ch/) 
+
+***
+
 ![image](https://github.com/DigiBP/Team-Bananas/assets/127504564/8c4896f7-0494-4b04-a65f-3de4070b6252)
+
 A new process instance is created via Camunda REST Engine API as soon as the hiring manager enters a new position title:
 The logic is in [./app/frontend/server-middleware/camunda/api.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/camunda/api.js)
 A business key is created for each position using the current year, month, and the slug of the position title
