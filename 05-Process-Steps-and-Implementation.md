@@ -286,6 +286,6 @@ If a candidate rejected the job offer this is an escalation szenario within the 
 
 ***
 
-**Next Chapter:** [09 Coachings](https://github.com/DigiBP/Team-Bananas/wiki/09-Coachings)
+**Next Chapter:** [06 Coachings](https://github.com/DigiBP/Team-Bananas/wiki/06-Coachings)
 
 ***
