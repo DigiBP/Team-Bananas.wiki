@@ -11,6 +11,8 @@ We chose an universal business process that is occurring in every company, namel
 
 The service architecture depicts the software system used in the digitalization of the recruitment process. The aiHR Buddy web application is the center piece as it serves as the main user interface towards the process. Camunda is the workflow engine and serves as the data model of the processes. Weaviate is only used as a vector store of employee profiles and job ads: whenever an employee or job ad is saved into Weaviate, it will automatically create embeddings and save as a vector. This allows for vector-based similarity search and is used in the process to find potential internal candidates for a vacancy.
 
+The following service architecture is modelled in [C4 Level 2](https://c4model.com/) notation.
+
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/service-architecture.png">
 <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/docs/service-architecture.png" style="width:100%; height:auto;" />
 </a>
