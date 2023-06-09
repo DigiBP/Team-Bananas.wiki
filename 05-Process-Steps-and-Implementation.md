@@ -102,9 +102,9 @@ If there are no internal candidates that match with the position, the HR Staff c
 
 
 
-## Advertise position on social media 
+## Advertise Position on Social Media
 
-If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via a Node worker app that implements the Camunda Client for Javascript.
+If there are no potential candidates available: the position job ad is published and advertised fully automated, simulated by pushing to Mastodon social media (open source alternative to Twitter), and realized via automated polling via a Node worker app that implements the Camunda Client for JavaScript. 
 
 From that moment on the main process instance will be waiting for applicants. It is realized as a message receiving task: the HR Staff can click a button in the UI to close the process for new applications, which will post the message ```bananas_enough_applications```to the process instance. When this message is received, the token will move to the next task.
 
@@ -124,8 +124,6 @@ The implementation is in [./app/automation/entrypoint.js](https://github.com/Dig
 
 The Mastodon account with the tweets is to be found on [https://mstdn.social/@digisailors](https://mstdn.social/@digisailors)
 
-
-
 # Application Process for Applicants
 
 ## Position Listing and Google Forms to Apply
@@ -140,7 +138,7 @@ The potential applicants can browse job ads from the Digisailors aiHR Buddy webs
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/12_applicant_single_position_with_apply_button.png">
 </a>
 
-The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key, and the position's process instance ID from Camdunda (this is required to later identify which position an applicant actually applied for).
+The "Apply" button links to a Google Form that is pre-filled with the job ad title, the business key, and the position's process instance ID from Camunda (this is required to later identify which position an applicant actually applied for).
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png">
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/13_applicant_prefilled_google_form_to_relate_application_to_process.png">
@@ -185,12 +183,15 @@ The HR staff can also manually control the timing to close the position for appl
 # Application Screening process
 
 ## Hold screening interview
+
 All applicant dossiers are screened automatically via predefined business rules in Google Sheets. If a candidate is categorized in category A he will be in the next round, where an online screening interview is done. The HR Staff can use the following questions as a basis for the interview: 
-Can you confirm your eligibility to work in [country/region]?
-Are you comfortable with the salary range provided in the job description?
-Are you available to work the required hours/schedule for this position?
-Are you willing to undergo a background check and/or drug test if required?
-Do you have any upcoming commitments or planned absences that may impact your ability to start working within the next [timeframe]?
+
+* Can you confirm your eligibility to work in [country/region]?
+* Are you comfortable with the salary range provided in the job description?
+* Are you available to work the required hours/schedule for this position?
+* Are you willing to undergo a background check and/or drug test if required?
+* Do you have any upcoming commitments or planned absences that may impact your ability to start working within the next [timeframe]?
+* 
 For sure there should also be some specific questions about the needed skills. The HR Staff then got the possibility to directly write down the interview notes in the tool. Finally, he/she decides if the candidate is rejected or taken into the next round.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/18_hr_staff_conduct_screening_interview.png">
@@ -269,10 +270,6 @@ If a candidate rejects the job offer this is an escalation scenario within the p
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
 </a>
-
-
-
-
 
 
 
