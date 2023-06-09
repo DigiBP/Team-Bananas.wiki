@@ -1,4 +1,4 @@
-_This page contains some notes from the coachings._
+_This page contains some notes from the coachings. It documents the path we have travelled during the project..._
 
 
 # Considerations for the Process Digitalization
