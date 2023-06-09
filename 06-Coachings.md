@@ -36,9 +36,16 @@ next step is to define the to-be process
 # ❓ Feedback from 2nd Coaching
 
 * the to-be-process is now good and sufficient
-* try to use MAKE instead of own Java-Codes
+* try to use MAKE instead of own JavaScript code (used Google Form, Google Sheets, MAKE for the applicant process)
 * try to split the work balance in the team
-* next steps and goal are to define by next week: register and open the "Trello" board with the open assigned task, skeleton of the user interface (openAI API) and connect with Camunda API, prepare 20 different profiles of people (IT Manager, DevOps Engineer,...), create a Mastodon account with the Mastodon API, open and register for the Google API (in the Google Cloud Console) and create there an empty google-excel-sheet with 3 tabs (questions, candidates, job add), implement the Longlist-Category in the to-be-process in Camunda, Define questions for the pre-check and try to have the Google Form ready that can trigger a new process instance. 
+* next steps and goal are to define by next week:
+  * register and open the "Trello" board with the open assigned task
+  * skeleton of the user interface (openAI API) and connect with Camunda API
+  * prepare 20 different profiles of people (IT Manager, DevOps Engineer,...)
+  * create a Mastodon account with the Mastodon API
+  * open and register for the Google API (in the Google Cloud Console) and create there an empty google-excel-sheet with 3 tabs (questions, candidates, job add)
+  * implement the Longlist-Category in the to-be-process in Camunda
+  * define questions for the pre-check and try to have the Google Form ready that can trigger a new process instance via MAKE
 
 # ❓ Feedback from 3rd Coaching
 
