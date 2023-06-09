@@ -73,15 +73,16 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 
 ## Identify Potential Internal Candidates
 
-As soon as the job ad is defined, the HR Staff member takes over the process instance.
+As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff members dashboard shows all open process instances:
+
+<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
+   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
+</a>
 
 The HR Staff first checks whether there are suitable internal candidates. In the process models this is the external service task ```internal_candidates```. This check is based on a vector similarity search performed in Weaviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies. The API endpoint of the frontend server middleware contains the logic for the vector search and is implemented in [./app/frontend/server-middleware/store/api-employees.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/store/api-employees.js).
 
 The HR Staff member can choose via two buttons whether the process instance should continue with internal candidates or without internal candidates that were matched. Of course this could be improved in future to let the HR Staff choose via checkboxes with which internal candidates to continue. By clicking one of the two buttons, the process variable ```numInternalCandidates``` is set accordingly and contains the number of internal candidates that were matched. If the number is set to 0 it means the process instance should continue without internal candidates. In the process model we have a gateway ```has_internal_candidates``` that implements this logic.
 
-<a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
-   <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
-</a>
 
 ### Has Internal Candidates (Clarify interest of internal candidates)
 
