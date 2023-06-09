@@ -158,6 +158,8 @@ Whenever an applicant fills in the Google Forms and submits it, it will be saved
 * The [formulas used in the Google Sheet](https://github.com/DigiBP/Team-Bananas/blob/main/docs/google-sheet-scording-formula.txt) are available from the repository.
 * The [MAKE Scenario configuration](https://github.com/DigiBP/Team-Bananas/blob/main/make_scenarios/scenario_applicant_google_form_to_start_camunda_applicant_process.json) is also available from the repository.
 
+**Note:** We did not automate the formula in the Google Sheet. This means currently the user has to go into the [Google Sheet](https://docs.google.com/spreadsheets/d/1F1Y81U2otXVDDMZmYvRtMwjHDRDDAr4BY2G1eMHTj7c/edit#gid=2025673807) after an application has been received and manually copy-paste the formulas (scoring and category) into the new row. Then the user can go to MAKE to run the [scenario](https://eu1.make.com/403712/scenarios/1534652/edit). This step could be automated with Google Apps Script but we considered it out of scope for this proof-of-concept process. Also, in the free version MAKE scenarios can only be automated to run every 15 minutes.
+
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15a_google_form_with_scoring_and_category_decision_A_B_C.png">
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/15a_google_form_with_scoring_and_category_decision_A_B_C.png">
 </a>
