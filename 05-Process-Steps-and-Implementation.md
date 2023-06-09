@@ -265,8 +265,15 @@ This is the window that is shown if the candidate clicks on the link "To reject 
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/27b_applicant_screen_to_reject_job_offer.png">
 </a>
 
-## Select the next candidate from the shortlist
-If a candidate rejects the job offer this is an escalation scenario within the process. Then the bot will automatically choose the next person on the shortlist and send this candidate a job offer. This escalation, if candidates reject, is as long done as there are candidates on the shortlist. If all candidates reject the process ends with "Recruitment cancelled". A possibility would then be to consider the waiting list or start the process new. 
+## Select the next candidate from the shortlist (Error handling scenario)
+
+If a candidate rejects the job offer this is handled as business error. In order to handle a business process error in Camunda, an embedded subprocess must be defined that has error end events. The error end event can only be triggered outside a task after a gateway. Whenever an error end event is reached, the error will be thrown. Using a boundary intermediate error catching event, the error can be caught and handled within the process. We have done this for two types of errors:
+
+1. The candidate rejects the job offer --> yields the declined error event --> catched on the boundary and the edges goes back into the embedded subprocess to try with the next candidate from the shortlist.
+2. There is no "next" candidate left on the shortlist, i.e., the shortlist was empty or all shortlist candidates already rejected the job offer --> yields the no candidate left end error event --> catched on the boundary and the process instance is terminated with the "Recruitment cancelled" end event.
+
+The following picture shows a process isntance where the first candidate rejected the offer and the token went back into the subprocess, invited the next candidate from the shortlist and is now waiting for a response from the second candidate:
+
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
     <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/28_error_handling_job_offer_declined_instance_example.png">
 </a>
