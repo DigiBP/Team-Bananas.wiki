@@ -1,16 +1,15 @@
 # Implementation Overview 
 
-The process model is deployed on the Camunda Platform. The **Digisailor aiHR Buddy** is a self-service web platform as a user-centric interface to the process and can be accessed by the Hiring Manager, the HR Staff members, and Applicants alike:
+The process model is deployed on the Camunda Platform. The **Digisailors aiHR Buddy** is a self-service web platform as a user-centric interface to the process and can be accessed by the Hiring Manager, the HR Staff members, and Applicants alike:
 
 * The app is accessed via https://digisailors.ch/
-* The Hiring Manager and HR Staff need to login (Password: ```secret```)
+* The Hiring Manager and HR Staff need to log in (Password: ```secret```)
 * Communication between process participants is done over email.
-* An email server is simulated and catches all messages in a web-based interface: [https://mail.digisailors.ch/](https://mail.digisailors.ch/) 
+* An email server is simulated and catches all messages in a web-based interface: [https://mail.digisailors.ch/](https://mail.digisailors.ch/)
 * There are two processes:
-   * The main process is called ```employee_recruitment_to_be``` and encapsulates the process from the Hiring Manager wishing to fill a new position until the contract is sent to the candidate that is accepted.
-   * A subprocess ```employee_recruitment_applicants_process``` is started for each applicant that applies for a position.
-   * The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
-
+  * The main process is called ```employee_recruitment_to_be``` and encapsulates the process from the Hiring Manager wishing to fill a new position until the contract is sent to the candidate that is accepted.
+  * A subprocess ```employee_recruitment_applicants_process``` is started for each applicant that applies for a position.
+  * The subprocess contains the main process ID as a process variable ```positionInstanceId``` so that we can track which applicant belongs to which position.
 
 
 # Employee Recruitment Process
@@ -72,18 +71,21 @@ The Hiring Manager can edit the generated job ad until satisfied. When confirmin
 
 
 
-## Identify potential internal candidates
+## Identify Potential Internal Candidates
 
-As soon as the job ad is defined, the HR Staff member takes over the process instance. The HR Staff checks whether there are suitable internal candidates. This check is based on a vector similarity search performed in Weaviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies.
+As soon as the job ad is defined, the HR Staff member takes over the process instance.
+
+The HR Staff first checks whether there are suitable internal candidates. In the process models this is the external service task ```internal_candidates```. This check is based on a vector similarity search performed in Weaviate, where it compares document embeddings of the newly created job ad with previously computed embeddings of employees' biographies. The API endpoint of the frontend server middleware contains the logic for the vector search and is implemented in [./app/frontend/server-middleware/store/api-employees.js](https://github.com/DigiBP/Team-Bananas/blob/main/app/frontend/server-middleware/store/api-employees.js).
+
+The HR Staff member can choose via two buttons whether the process instance should continue with internal candidates or without internal candidates that were matched. Of course this could be improved in future to let the HR Staff choose via checkboxes with which internal candidates to continue. By clicking one of the two buttons, the process variable ```numInternalCandidates``` is set accordingly and contains the number of internal candidates that were matched. If the number is set to 0 it means the process instance should continue without internal candidates. In the process model we have a gateway ```has_internal_candidates``` that implements this logic.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/07_hr_staff_recruitments_overview.png">
 </a>
 
-
 ### Has Internal Candidates (Clarify interest of internal candidates)
 
-If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position.
+If potential internal candidates are available: the user task will be started by HR employees reaching out to these candidates to evaluate whether they should be considered for the open position. In the process models this is the user task ```clarify_internal_candidates```.
 
 <a target="_blank" href="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png">
    <img src="https://raw.githubusercontent.com/DigiBP/Team-Bananas/main/process_screenshots/08b_hr_staff_vector_search_confirm_with_internal_candidates.png">
